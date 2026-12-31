@@ -412,10 +412,10 @@ Happy Girlfriend's Day, my love. You're stuck with me forever now. 💕</textare
       <div class="agree-card">
         <div style="font-size:11px;color:#b8718a;margin-bottom:10px;font-family:'Inter',sans-serif">By continuing, <b id="agree-recipient-name" style="color:#3a0f1a">she</b> confirms the following is true:</div>
 
-        <div class="agree-item"><div class="agree-check locked">✓</div><div>Puts up with his jokes, every single time</div></div>
-        <div class="agree-item"><div class="agree-check locked">✓</div><div>Steals the blanket and somehow still gets the credit</div></div>
-        <div class="agree-item"><div class="agree-check locked">✓</div><div>Always right, even when she isn't — especially then</div></div>
-        <div class="agree-item"><div class="agree-check locked">✓</div><div>Makes an ordinary Tuesday feel like a good day</div></div>
+        <div class="agree-item"><div class="agree-check locked">✓</div><div>Says 5 minutes, disappears for half an hour</div></div>
+        <div class="agree-item"><div class="agree-check locked">✓</div><div>Claims she doesn't miss Usman, thinks about him all day</div></div>
+        <div class="agree-item"><div class="agree-check locked">✓</div><div>Says she's not rude, but erupts like a volcano</div></div>
+        <div class="agree-item"><div class="agree-check locked">✓</div><div>Says she trusts me, but questions everything</div></div>
         <div class="agree-item agree-final-row" onclick="toggleAgree()">
           <div class="agree-check final" id="agree-final-check"></div>
           <div><b>Officially agrees to stay his favorite person — no takebacks, no expiry</b></div>
@@ -1694,7 +1694,9 @@ function words(){
 function fill(){
  $("cert-save")?.remove();
  words();staticPics();
- put($("env-photo"),state.photos[0] || "assets/heart.jpeg","photo");
+ const heart = $("env-photo");
+heart.src = "assets/heart.jpeg";
+heart.style.display = "block";
  populateBoard(state.photos);
  txt("#env-title","Happy New Year 2027");
  txt("#agree-recipient-name",state.recipient);
@@ -2344,7 +2346,23 @@ const MANUAL_SURPRISE = {
   recipient: "Chhavi Bacchu",
   sender: "Ansh",
   relationship: "Female friend",
-  message: `Before 2027 starts, I want you to know that 2026 was better with you in it.\n\nHere's to another year of us.`,
+message: `Before 2027 starts, I want you to know that 2026 was so much better with you in it. ❤️
+
+And I have a few little wishes for you this year... 🥹
+
+Please mere saath acche se raha karo, mujhse pyaari-pyaari baatein kiya karo, aur apne is ghamand ko thoda kam rakha karo. 😂❤️
+
+Mujhe iss saal bahut zyada time dena, because honestly, I never get tired of talking to you. Aur haan, jab main koi picture ya voice note maangu, toh zyada nakhre kiye bina chup-chaap bhej diya karna. 😂
+
+Thodi extra care, extra attention, lots of cute conversations, random updates, silly fights and endless memories — bas itna sa chahiye mujhe iss saal.
+
+Aur sabse important, iss saal bhi mere saath rehna. Chahe kitni bhi busy life ho, hum ek dusre ke liye time nikalna kabhi mat bhoolna. ❤️
+
+I hope 2027 brings us even closer, gives us countless reasons to smile, and makes our bond stronger than ever.
+
+Here's to another year of us, more laughter, more craziness and beautiful memories together.
+
+Happy New Year 2027! ❤️✨`,
   photos: [
     "assets/CQ.jpeg",
     "assets/CR.jpeg",
