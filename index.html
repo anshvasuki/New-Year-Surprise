@@ -2472,6 +2472,27 @@ if (audio && MANUAL_SURPRISE.music) {
   };
 })();
 </script>
+  <script>
+document.getElementById("envelope").addEventListener("click", () => {
+  const items = ["🎆", "🎇", "✨", "💖", "🎉"];
+  [0, 150, 300].forEach(delay => setTimeout(() => {
+    const x = innerWidth * (0.2 + Math.random() * 0.6);
+    const y = innerHeight * (0.25 + Math.random() * 0.35);
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement("div");
+      p.textContent = items[i % items.length];
+      p.style.cssText = `position:fixed;left:${x}px;top:${y}px;font-size:24px;pointer-events:none;z-index:999999`;
+      document.body.appendChild(p);
+      const a = Math.random() * 6.28, d = 60 + Math.random() * 160;
+      p.animate([
+        { transform: "translate(0,0) scale(1)", opacity: 1 },
+        { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 60}px) scale(.5)`, opacity: 0 }
+      ], { duration: 1600, easing: "ease-out", fill: "forwards" });
+      setTimeout(() => p.remove(), 1600);
+    }
+  }, delay));
+});
+</script>
 </body>
 </html>
 </body>
