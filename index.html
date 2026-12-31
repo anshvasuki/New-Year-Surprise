@@ -1,68 +1,2401 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Happy New Year 💗</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy New Year 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  // runs immediately, before the body paints — if this is a shared link
+  // (?id=... or ?d=...) mark <html> so CSS can hide the edit form and show
+  // a loader instead of ever letting it flash on screen
+  (function(){
+    var params = new URLSearchParams(location.search);
+    if(params.get('id') || params.get('d')){
+      document.documentElement.classList.add('viewer-boot');
+    }
+  })();
+</script>
 <style>
-:root{--pink:#e85d83;--deep:#71394e;--cream:#fff8f6;--rose:#ffe2e9}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#ffe5ec,#fff9f7 55%,#f9e9e5);color:var(--deep);font-family:Georgia,serif;min-height:100vh}
-.wrap{width:min(920px,92%);margin:32px auto 60px}.hero,.letter,.gallery,.footer{background:#ffffffd9;border:1px solid #f5cbd5;border-radius:26px;box-shadow:0 12px 35px #9c50651a;padding:clamp(20px,4vw,38px);margin-bottom:20px}
-.hero{text-align:center;padding-top:48px;padding-bottom:48px}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:12px Arial;color:#c66a83}.hero h1{font-size:clamp(38px,8vw,70px);line-height:1.05;margin:18px 0;color:#c94d73}.hero p{font:16px/1.7 Arial;color:#8c6370}.heart{font-size:30px}
-h2{text-align:center;color:#c94d73;font-size:30px;margin:0 0 22px}.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.photo{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#ffe3e9,#fff4ed);border:1px solid #f4c7d2;display:grid;place-items:center}.photo img{width:100%;height:100%;object-fit:cover}.photo span{font:13px Arial;color:#b66b7f;text-align:center;padding:10px}
-.letter{font:17px/1.9 Georgia,serif;white-space:pre-line}.letter .to{text-align:center;font-size:24px;color:#c94d73;margin-bottom:15px}.letter p{margin:0 0 14px}.sign{text-align:right;color:#c94d73;font-style:italic}
-.music{text-align:center;margin:22px 0}.music button{border:0;border-radius:99px;background:#d9577d;color:white;padding:13px 22px;font-weight:700;cursor:pointer;box-shadow:0 6px 15px #d9577d40}.hint{font:12px Arial;color:#946b77;margin-top:9px}.footer{text-align:center;font:13px Arial;color:#a06d7c}.spark{color:#e85d83}
-@media(max-width:600px){.gallery-grid{gap:8px}.photo{border-radius:12px}.letter{font-size:15px}}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',sans-serif;
+    background:#f6c9d6;
+    min-height:100vh;
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:28px 14px 80px;
+  }
+  .font-display{font-family:'Playfair Display',serif}
+  .font-script{font-family:'Dancing Script',cursive}
+
+  /* ---- outer frame w/ bow+heart pattern ---- */
+  .frame{
+    width:100%;max-width:460px;
+    background:#7d1730;
+    border-radius:22px;
+    padding:16px;
+    position:relative;
+    box-shadow:0 24px 60px -20px rgba(90,10,30,.55);
+  }
+  .frame-pattern{
+    position:absolute;inset:0;border-radius:22px;
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(255,255,255,.05) 0 3px, transparent 4px),
+      radial-gradient(circle at 32% 30%, rgba(255,255,255,.05) 0 3px, transparent 4px),
+      radial-gradient(circle at 58% 10%, rgba(255,255,255,.05) 0 3px, transparent 4px),
+      radial-gradient(circle at 84% 26%, rgba(255,255,255,.05) 0 3px, transparent 4px),
+      radial-gradient(circle at 14% 54%, rgba(255,255,255,.05) 0 3px, transparent 4px),
+      radial-gradient(circle at 44% 68%, rgba(255,255,255,.05) 0 3px, transparent 4px),
+      radial-gradient(circle at 70% 52%, rgba(255,255,255,.05) 0 3px, transparent 4px),
+      radial-gradient(circle at 92% 74%, rgba(255,255,255,.05) 0 3px, transparent 4px),
+      radial-gradient(circle at 20% 88%, rgba(255,255,255,.05) 0 3px, transparent 4px),
+      radial-gradient(circle at 62% 92%, rgba(255,255,255,.05) 0 3px, transparent 4px);
+    pointer-events:none;
+  }
+  .frame-icons{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:22px}
+  .frame-icons svg{position:absolute;opacity:.16}
+
+  .card{
+    position:relative;z-index:1;
+    background:#fffaf5;
+    border-radius:16px;
+    min-height:560px;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+
+  /* corner cherries */
+  .corner-deco{position:absolute;width:46px;height:52px;z-index:2;opacity:.92}
+  .corner-tr{top:14px;right:16px}
+  .corner-bl{bottom:14px;left:16px;transform:scaleX(-1)}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+  .fade-up{animation:fadeUp .5s ease both}
+  .spinner{width:26px;height:26px;border-radius:50%;border:3px solid #ecc3cf;border-top-color:#b83b5e;animation:spin .8s linear infinite}
+
+  .btn{
+    padding:10px 26px;border-radius:24px;font-size:12px;font-weight:600;
+    letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;
+    border:1.5px solid #b83b5e;background:#b83b5e;color:#fff;font-family:'Inter',sans-serif;
+    transition:transform .15s,opacity .15s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+  .btn-ghost{
+    padding:10px 26px;border-radius:24px;font-size:12px;font-weight:600;
+    letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;
+    border:1.5px solid #b83b5e;background:transparent;color:#b83b5e;font-family:'Inter',sans-serif;
+  }
+  .btn-sm{padding:8px 16px;font-size:11px}
+
+  .inp{
+    width:100%;padding:9px 12px;border-radius:9px;border:1.5px solid #ecc3cf;
+    font-size:14px;font-family:'Inter',sans-serif;outline:none;background:#fffdfb;
+  }
+  .inp:focus{border-color:#b83b5e}
+
+  .photo-slot{
+    border:1.5px dashed #ecc3cf;border-radius:12px;aspect-ratio:1/1;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    overflow:hidden;position:relative;background:#fffdfb;
+  }
+  .photo-slot img{width:100%;height:100%;object-fit:cover}
+
+  ::-webkit-scrollbar{width:0}
+
+  .write-cursor{
+    display:inline-block;width:1.5px;height:12px;background:#b83b5e;
+    margin-left:2px;vertical-align:-1px;animation:blinkCursor .9s steps(1) infinite;
+  }
+  @keyframes blinkCursor{50%{opacity:0}}
+
+  /* ---- phone lock-screen notifications (step 0.5) ---- */
+  .phone-bg{
+    flex:1;display:flex;flex-direction:column;align-items:center;
+    background:linear-gradient(180deg,#f6c9d6,#f3b4c8);
+    padding:26px 18px 30px;
+  }
+  .phone-time{color:#fff;text-align:center;margin-bottom:22px;text-shadow:0 2px 6px rgba(120,20,50,.25)}
+  .phone-time .hh{font-family:'Playfair Display',serif;font-size:44px;font-weight:700;line-height:1}
+  .phone-time .dd{font-size:12px;letter-spacing:1px;margin-top:4px;opacity:.9;font-family:'Inter',sans-serif}
+  .notif{
+    width:100%;max-width:320px;background:#fffaf5;border-radius:16px;
+    padding:11px 13px;display:flex;gap:10px;margin-bottom:10px;
+    box-shadow:0 10px 20px -10px rgba(120,20,50,.35);
+  }
+  .notif-ico{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .notif-body{flex:1;min-width:0}
+  .notif-top{display:flex;justify-content:space-between;font-size:9.5px;color:#b8718a;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px;font-family:'Inter',sans-serif}
+  .notif-sender{font-size:12.5px;font-weight:600;color:#3a0f1a;font-family:'Inter',sans-serif}
+  .notif-msg{font-size:11.5px;color:#6b3648;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Inter',sans-serif}
+  .notif-target{
+    cursor:pointer;background:#fdeef0;border:1.5px solid #e28aa3;
+    animation:pop 1.6s ease-in-out infinite;
+  }
+  .notif-target .notif-ico{background:#b83b5e;color:#fff}
+  .phone-hint{color:#fff;font-size:13px;margin-top:14px;text-shadow:0 1px 4px rgba(120,20,50,.25);font-family:'Dancing Script',cursive}
+
+  /* ---- certification / agreement page ---- */
+  .agree-card{
+    background:#fffaf5;border:1.5px solid #ecc3cf;border-radius:16px;
+    padding:18px 18px 20px;box-shadow:0 14px 28px -14px rgba(184,59,94,.35);
+  }
+  .agree-item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed #f3d3da;font-size:12px;color:#4a2530;line-height:1.4;font-family:'Inter',sans-serif}
+  .agree-item:last-child{border-bottom:none}
+  .agree-check{width:20px;height:20px;border:1.5px solid #ecc3cf;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff;margin-top:1px;font-size:13px;font-weight:700;color:#b83b5e}
+  .agree-check.locked{background:#fdeef0;color:#e28aa3;border-color:#f3d3da}
+  .agree-check.final{cursor:pointer}
+  .agree-check.final.checked{background:#e8f5ea;color:#4a8a5c;border-color:#c8e6cb}
+  .agree-final-row{cursor:pointer}
+  .agree-terms{display:flex;justify-content:space-between;font-size:10.5px;color:#b8718a;margin-top:12px;padding-top:10px;border-top:1px solid #ecc3cf;font-family:'Inter',sans-serif}
+
+  /* ---- pinterest-style vision board (final step) ---- */
+  .board-masonry{column-count:2;column-gap:14px;padding:6px 4px 4px}
+  .board-item{break-inside:avoid;margin-bottom:16px}
+  .board-item.full-span{column-span:all}
+  .board-photo{background:#fffefd;padding:8px 8px 22px;border-radius:3px;box-shadow:0 12px 24px -10px rgba(184,59,94,.45);position:relative}
+  .board-photo img{width:100%;object-fit:cover;border-radius:1px;display:block;background:#f3d3da}
+  .board-photo.focus img{aspect-ratio:4/5}
+  .board-photo.side{width:80%;margin:0 auto}
+  .board-photo.side img{aspect-ratio:1/1}
+  .board-caption{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);font-family:'Dancing Script',cursive;font-size:13px;font-weight:600;color:#b83b5e;white-space:nowrap}
+  .board-note{background:#fff8f4;border:1px solid #f3d3da;border-radius:10px;padding:13px 12px;box-shadow:0 10px 20px -12px rgba(184,59,94,.4);font-size:10.5px;color:#6b3648;line-height:1.6;text-align:left}
+  .board-note h4{font-family:'Dancing Script',cursive;font-size:16px;color:#b83b5e;margin-bottom:6px;font-weight:600;text-align:center}
+  .board-note ul{list-style:none;text-align:left}
+  .board-note li{margin-bottom:4px;padding-left:13px;position:relative}
+  .board-note li::before{content:'♥';position:absolute;left:0;top:1px;font-size:8px;color:#e28aa3}
+  .board-tape{position:absolute;width:44px;height:15px;background:rgba(247,214,222,.9);border:1px solid rgba(184,59,94,.15);top:-8px;left:50%;transform:translateX(-50%) rotate(-3deg);border-radius:2px;box-shadow:0 2px 3px rgba(0,0,0,.08);z-index:2}
+  .board-clip{position:absolute;top:-12px;right:14px;font-size:20px;transform:rotate(14deg);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+  .board-heart{position:absolute;font-size:15px;z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+  .board-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:#3a0f1a;padding:16px 18px;background:#fdeef0;border-radius:12px;line-height:1.65;position:relative}
+  .board-quote::before,.board-quote::after{content:'"';font-family:'Playfair Display',serif;font-size:26px;color:#e28aa3;position:absolute}
+  .board-quote::before{top:2px;left:8px}
+  .board-quote::after{bottom:-14px;right:10px}
+  .board-ribbon{background:#b83b5e;color:#fff;border-radius:10px;padding:12px 10px;font-size:11px;letter-spacing:.3px;text-align:center;line-height:1.6}
+  .board-ribbon .font-script{font-size:16px;display:block;margin-top:2px}
+
+  #step-payment{display:none!important}
+  /* Manual setup mode: skip the creator form and open the surprise directly. */
+  #step-intake{display:none!important}
+  /* shared-link boot state — kills the form flash before JS decides what to show */
+  html.viewer-boot #step-intake{display:none !important}
+  html.viewer-boot #step-bootload{display:flex !important}
 </style>
 </head>
 <body>
-<main class="wrap">
-<section class="hero">
-<div class="eyebrow">A little surprise, made with love</div>
-<div class="heart">🎀 💗 ✨</div>
-<h1>Happy New Year<br><span id="recipient">Chavi</span>!</h1>
-<p>May this new year bring you endless reasons to smile.<br>Here's a little collection of our moments.</p>
-<div class="music"><button id="musicBtn" type="button">♫ Enable music</button><div class="hint" id="musicHint">Music may need one tap because browsers can block autoplay.</div></div>
-<audio id="bgMusic" loop preload="auto"></audio>
-</section>
-<section class="gallery">
-<h2>Our little memories 💕</h2>
-<div class="gallery-grid">
-<div class="photo"><img src="assets/photo1.jpg" alt="Memory 1" onerror="this.remove();this.parentElement.innerHTML='<span>Photo 1<br>add assets/photo1.jpg</span>'"></div>
-<div class="photo"><img src="assets/photo2.jpg" alt="Memory 2" onerror="this.remove();this.parentElement.innerHTML='<span>Photo 2<br>add assets/photo2.jpg</span>'"></div>
-<div class="photo"><img src="assets/photo3.jpg" alt="Memory 3" onerror="this.remove();this.parentElement.innerHTML='<span>Photo 3<br>add assets/photo3.jpg</span>'"></div>
+
+<div class="frame" id="frame">
+  <div class="frame-pattern"></div>
+  <div class="frame-icons" id="frame-icons"></div>
+  <div class="card" id="card">
+
+    <!-- ============ STEP BOOT — SHARED LINK LOADING / ERROR ============ -->
+    <section id="step-bootload" style="display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:36px 26px;text-align:center">
+      <div class="spinner" id="bootload-spinner"></div>
+      <div style="margin-top:16px;font-size:12.5px;color:#b8718a" id="bootload-text">Opening your surprise…</div>
+      <button id="bootload-retry" class="btn btn-sm" style="display:none;margin-top:18px" onclick="location.reload()">Retry</button>
+    </section>
+
+    <!-- ============ STEP 0 — INTAKE ============ -->
+    <section id="step-intake" class="fade-up" style="padding:34px 26px;flex:1;display:flex;flex-direction:column">
+      <div id="resume-banner" style="display:none;background:#fff2f5;border:1.5px solid #ecc3cf;border-radius:12px;padding:12px 14px;margin-bottom:18px;font-size:12px;color:#8a4a5c">
+        <div style="margin-bottom:8px">You already paid for a surprise that didn't finish generating. Want to pick up where it left off?</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-sm" style="flex:1" onclick="resumePendingOrder()">Resume</button>
+          <button class="btn-ghost btn-sm" style="flex:1" onclick="discardPendingOrder()">Discard</button>
+        </div>
+      </div>
+      <div class="font-display" style="font-size:24px;font-weight:700;color:#3a0f1a;text-align:center;margin-bottom:4px">Make Her Surprise</div>
+      <p style="text-align:center;color:#b8718a;font-size:12.5px;margin-bottom:22px">Three photos, a few words — that's all it takes.</p>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <input id="in-recipient" class="inp" placeholder="Her name" />
+        <input id="in-sender" class="inp" placeholder="Your name" />
+
+        <div style="border:1px solid #efd0d9;background:linear-gradient(135deg,#fffafd,#fff1f5);border-radius:14px;padding:13px 14px">
+          <label for="music-file-input" style="display:block;font-size:11px;color:#8a4a5c;font-weight:700;letter-spacing:.7px;text-transform:uppercase;margin-bottom:8px">Add your own background music 🎵</label>
+          <input type="file" id="music-file-input" accept="audio/*" style="display:block;width:100%;font-size:12px;color:#8a4a5c" />
+          <div id="music-file-name" style="font-size:11px;color:#b8718a;margin-top:7px">Choose an MP3, M4A, or other audio file (optional).</div>
+        </div>
+
+        <div>
+          <div style="font-size:11px;color:#8a4a5c;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px">Three photos, for the board</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+            <div class="photo-slot" data-slot="0" onclick="pickPhoto(0)"><span style="font-size:10px;color:#d9a9b5;text-align:center;padding:0 6px">photo 1</span></div>
+            <div class="photo-slot" data-slot="1" onclick="pickPhoto(1)"><span style="font-size:10px;color:#d9a9b5;text-align:center;padding:0 6px">photo 2</span></div>
+            <div class="photo-slot" data-slot="2" onclick="pickPhoto(2)"><span style="font-size:10px;color:#d9a9b5;text-align:center;padding:0 6px">photo 3</span></div>
+          </div>
+          <input type="file" id="file-input" accept="image/*" class="hidden" style="display:none" />
+        </div>
+
+        <textarea id="in-message" class="inp" rows="7" style="resize:none">I know I don't say it enough, so let me say it properly today: you are, hands down, the best part of my life.
+
+You turn the most ordinary days into something worth remembering — a random Tuesday feels a little more magical just because you're in it. Your laugh is my favorite sound, your hugs are my favorite place, and your heart is honestly the softest, kindest thing I know.
+
+Thank you for choosing me, again and again, even on the days I don't make it easy. I promise to keep choosing you right back — today, tomorrow, and every ordinary Tuesday after that.
+
+Happy Girlfriend's Day, my love. You're stuck with me forever now. 💕</textarea>
+      </div>
+
+      <div id="intake-err" style="display:none;color:#c62828;font-size:12px;margin-top:10px">Add both names and a message first.</div>
+      <button class="btn" style="margin-top:20px;width:100%" onclick="startPreview()">Preview the Surprise →</button>
+    </section>
+
+    <!-- ============ STEP PAY — COUPON + PAYMENT ============ -->
+    <section id="step-payment" style="display:none;flex:1;flex-direction:column;padding:34px 26px">
+      <div class="font-display" style="font-size:22px;font-weight:700;color:#3a0f1a;text-align:center;margin-bottom:6px">Almost there</div>
+      <p style="text-align:center;color:#b8718a;font-size:12.5px;margin-bottom:26px">Unlock the link to send it to her.</p>
+
+      <div style="background:#fff2f5;border-radius:14px;padding:20px;text-align:center;margin-bottom:18px">
+        <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#b8718a;margin-bottom:6px">Total</div>
+        <div class="font-display" id="pay-price" style="font-size:34px;font-weight:700;color:#b83b5e">₹99</div>
+        <div id="pay-coupon-applied" style="display:none;font-size:11px;color:#4a8a5c;margin-top:4px"></div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:6px">
+        <input id="in-coupon" class="inp" placeholder="Have a coupon code?" style="text-transform:uppercase" />
+        <button class="btn-ghost btn-sm" onclick="applyCoupon()">Apply</button>
+      </div>
+      <div id="coupon-err" style="display:none;color:#c62828;font-size:12px;margin-bottom:8px">Invalid coupon code.</div>
+
+      <button id="pay-btn" class="btn" style="margin-top:18px;width:100%" onclick="handlePayment()">Pay & Get Link</button>
+      <button class="btn-ghost" style="margin-top:10px;width:100%" onclick="goTo('step-gallery')">← Back</button>
+
+      <div id="pay-loading" style="display:none;align-items:center;justify-content:center;gap:10px;margin-top:18px">
+        <div class="spinner"></div>
+        <span id="pay-loading-text" style="font-size:12.5px;color:#b8718a">Creating your surprise…</span>
+      </div>
+
+      <div id="pay-fail" style="display:none;background:#fff2f5;border:1.5px solid #ecc3cf;border-radius:12px;padding:14px;margin-top:18px;font-size:12px;color:#8a4a5c;text-align:center">
+        <div style="margin-bottom:10px">Payment went through, but we hit a snag creating the link. Your payment is safe — just tap retry.</div>
+        <button class="btn" style="width:100%" onclick="retryFinalize()">Retry</button>
+      </div>
+    </section>
+
+    <!-- ============ STEP LINK — SHAREABLE LINK ============ -->
+    <section id="step-linkout" style="display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:36px 26px;text-align:center">
+      <div class="font-display fade-up" style="font-size:22px;font-weight:700;color:#3a0f1a;margin-bottom:10px">It's ready 💕</div>
+      <p style="color:#b8718a;font-size:12.5px;margin-bottom:20px">Download this surprise file and send it to her.</p>
+      <div id="out-link" style="font-size:12px;color:#7d1730;background:#fff2f5;border-radius:12px;padding:14px;width:100%">Your portable surprise file is ready.</div>
+      <div id="copy-msg" style="display:none;color:#4a8a5c;font-size:11px;margin-top:8px">Downloaded!</div>
+      <div id="qr-box" style="display:none;margin-top:18px;width:100%">
+        <canvas id="qr-canvas" width="900" height="1100" role="img" aria-label="QR code for your link" style="width:100%;max-width:260px;height:auto;border-radius:22px;box-shadow:0 14px 30px -14px rgba(90,10,30,.55)"></canvas>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+          <button class="btn btn-sm" onclick="saveQR()">Save QR</button>
+          <button class="btn btn-sm" id="qr-share" style="display:none" onclick="shareQR()">Share QR</button>
+        </div>
+      </div>
+      <button class="btn-ghost" style="margin-top:20px" onclick="goTo('step-notifications')">Preview it</button>
+    </section>
+
+    <!-- ============ STEP 1 — NOTIFICATIONS (phone lock screen) ============ -->
+    <section id="step-notifications" style="display:none;flex:1;flex-direction:column">
+      <button id="notif-edit-btn" class="btn-ghost btn-sm" style="position:absolute;top:14px;left:14px;z-index:5" onclick="goTo('step-intake')">← Edit</button>
+      <div class="phone-bg">
+        <div class="phone-time">
+          <div class="hh" id="notif-clock">9:41</div>
+          <div class="dd">Girlfriend's Day</div>
+        </div>
+
+        <div class="notif">
+          <div class="notif-ico" style="background:#ffe3ec"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#7d1730" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></div>
+          <div class="notif-body">
+            <div class="notif-top"><span>Screen time</span><span>2m</span></div>
+            <div class="notif-sender">Weekly report</div>
+            <div class="notif-msg">Mostly their chat. Again.</div>
+          </div>
+        </div>
+        <div class="notif">
+          <div class="notif-ico" style="background:#e3f3e6"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#7d1730" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div class="notif-body">
+            <div class="notif-top"><span>Reminder</span><span>6m</span></div>
+            <div class="notif-sender">2026 is almost over</div>
+            <div class="notif-msg">One thing is still pending...</div>
+          </div>
+        </div>
+        <div class="notif">
+          <div class="notif-ico" style="background:#f3e3fb"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#7d1730" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1.5-2h5L16 6"/></svg></div>
+          <div class="notif-body">
+            <div class="notif-top"><span>Photos</span><span>14m</span></div>
+            <div class="notif-sender">Your 2026 recap</div>
+            <div class="notif-msg">Same face, 47 times. Cute.</div>
+          </div>
+        </div>
+        <div class="notif notif-target" onclick="openNotification()">
+          <div class="notif-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg></div>
+          <div class="notif-body">
+            <div class="notif-top"><span>Now</span><span>•</span></div>
+            <div class="notif-sender" id="notif-sender-name">Someone</div>
+            <div class="notif-msg">sent you something. tap to open</div>
+          </div>
+        </div>
+        <div class="phone-hint">tap the glowing one</div>
+      </div>
+    </section>
+
+    <!-- ============ STEP 2 — ENVELOPE ============ -->
+    <section id="step-envelope" style="display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:36px 26px;text-align:center">
+      <button id="env-edit-btn" class="btn-ghost btn-sm" style="position:absolute;top:14px;left:14px;z-index:5" onclick="goBackTo('step-intake')">← Edit</button>
+      <div class="font-display fade-up" style="font-size:26px;font-weight:700;color:#3a0f1a;margin-bottom:26px" id="env-title">Happy Girlfriend's Day</div>
+
+      <div id="envelope" class="fade-up" onclick="openEnvelope()" style="cursor:pointer;width:230px;position:relative;perspective:600px">
+        <div style="width:230px;height:150px;background:#fff6f0;border-radius:6px;position:relative;box-shadow:0 16px 30px -12px rgba(90,10,30,.35);overflow:hidden">
+          <img id="env-photo" src="photo1.jpeg" style="width:100%;height:100%;object-fit:cover;opacity:.9" />
+          <div style="position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,246,240,.55),rgba(255,246,240,.15))"></div>
+          <div id="env-flap" style="position:absolute;top:0;left:0;width:0;height:0;border-left:115px solid transparent;border-right:115px solid transparent;border-top:78px solid #fdeef0;transform-origin:top;transition:transform .6s ease"></div>
+          <div style="position:absolute;top:58px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e28aa3,#b83b5e);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 6px rgba(0,0,0,.25);z-index:2">
+            <span style="color:#fff;font-family:'Playfair Display',serif;font-style:italic;font-size:16px">C</span>
+          </div>
+        </div>
+      </div>
+      <div class="font-script fade-up" style="font-size:15px;color:#b8718a;margin-top:18px" id="env-hint">tap to open</div>
+      <div style="font-size:10px;letter-spacing:2px;color:#d9a9b5;text-transform:uppercase;margin-top:30px">designs by joy</div>
+    </section>
+
+    <!-- ============ STEP 2.5 — GIF WELCOME ============ -->
+    <section id="step-gif" style="display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:34px 26px;text-align:center;position:relative;overflow:hidden">
+      <button class="btn-ghost btn-sm" style="position:absolute;top:14px;left:14px;z-index:5" onclick="goBackTo('step-envelope')">← Back</button>
+      <div style="position:absolute;top:18px;left:22px;font-size:16px;opacity:.5">🎀</div>
+      <div style="position:absolute;top:26px;right:26px;font-size:14px;opacity:.5">💗</div>
+      <div style="position:absolute;bottom:22px;left:28px;font-size:14px;opacity:.4">💌</div>
+      <div style="position:absolute;bottom:16px;right:20px;font-size:16px;opacity:.5">🎀</div>
+
+      <div class="font-script fade-up" style="font-size:28px;color:#b83b5e;margin-bottom:4px">welcome, love</div>
+      <p class="fade-up" style="color:#8a4a5c;font-size:12px;margin-bottom:22px;letter-spacing:.3px">a little something, just for you</p>
+
+      <div class="fade-up" style="width:200px;background:#fffaf5;padding:10px 10px 16px;border-radius:16px;box-shadow:0 20px 36px -14px rgba(184,59,94,.45);transform:rotate(-2deg);position:relative;border:1px solid #f3d3da">
+        <div style="position:absolute;top:-12px;left:-12px;font-size:22px;transform:rotate(-8deg)">💗</div>
+        <div style="position:absolute;top:-10px;right:-14px;font-size:18px;transform:rotate(10deg)">🎀</div>
+        <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExeHk0c2pwMHNnMHVtMmEzNnlyNzhjN2J0OXpiMTJyZ3JjMTdzd21paiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/s6fnVyWTfM2nUKuMVY/giphy.gif" alt="a warm hug" style="width:100%;border-radius:10px;display:block" />
+        <div style="position:absolute;bottom:-10px;right:-10px;font-size:20px;transform:rotate(-6deg)">💕</div>
+      </div>
+
+      <div class="font-display fade-up" style="font-size:14.5px;font-style:italic;color:#3a0f1a;margin-top:24px;max-width:260px;line-height:1.65">
+        Every hug, every quiet moment, every little "us" — that's what this is for.
+      </div>
+      <div class="font-script fade-up" style="font-size:15px;color:#b8718a;margin-top:6px">happy girlfriend's day 💕</div>
+
+      <button class="btn fade-up" style="margin-top:28px" onclick="goTo('step-letter')">Open the letter →</button>
+    </section>
+
+    <!-- ============ STEP 3 — LETTER ============ -->
+    <section id="step-letter" style="display:none;flex:1;flex-direction:column">
+      <div style="display:flex;flex:1;min-height:0">
+        <div style="width:38%;position:relative;overflow:hidden">
+          <img id="letter-photo" src="photo.jpeg" style="width:100%;height:100%;object-fit:cover" />
+        </div>
+        <div style="width:62%;padding:26px 20px 20px;display:flex;flex-direction:column;position:relative">
+          <div style="position:absolute;top:12px;right:14px;font-size:15px;opacity:.55">💗</div>
+          <div class="font-display" style="font-size:19px;font-style:italic;font-weight:600;color:#3a0f1a;margin-bottom:6px">Dear <span id="letter-name"></span>,</div>
+          <div style="width:34px;height:2px;background:#e7b9c6;border-radius:2px;margin-bottom:14px"></div>
+          <div id="letter-body" style="font-size:12.5px;line-height:22px;color:#4a2530;flex:1;overflow-y:auto;white-space:pre-wrap;border-left:1.5px dashed #ecc3cf;padding-left:10px;background-image:repeating-linear-gradient(to bottom, transparent, transparent 21px, #f3d3da 22px);background-position:10px 3px"><span id="letter-body-text"></span><span id="letter-cursor" class="write-cursor"></span></div>
+          <div class="font-display" style="font-style:italic;font-size:13px;color:#b83b5e;margin-top:14px;text-align:right">— <span id="letter-sender"></span></div>
+          <div style="display:flex;justify-content:space-between;margin-top:14px">
+            <button class="btn-ghost btn-sm" onclick="goTo('step-gif')">← Back</button>
+            <button class="btn btn-sm" onclick="goTo('step-agreement')">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STEP 3.5 — CERTIFICATION / AGREEMENT ============ -->
+    <section id="step-agreement" style="display:none;flex:1;flex-direction:column;padding:30px 24px 24px">
+      <div class="font-display" style="font-size:19px;font-weight:700;color:#3a0f1a;text-align:center;margin-bottom:2px">Certificate of Official Girlfriend-ness</div>
+      <div class="font-script" style="font-size:15px;color:#b83b5e;text-align:center;margin-bottom:16px">read carefully, tick honestly</div>
+
+      <div class="agree-card">
+        <div style="font-size:11px;color:#b8718a;margin-bottom:10px;font-family:'Inter',sans-serif">By continuing, <b id="agree-recipient-name" style="color:#3a0f1a">she</b> confirms the following is true:</div>
+
+        <div class="agree-item"><div class="agree-check locked">✓</div><div>Puts up with his jokes, every single time</div></div>
+        <div class="agree-item"><div class="agree-check locked">✓</div><div>Steals the blanket and somehow still gets the credit</div></div>
+        <div class="agree-item"><div class="agree-check locked">✓</div><div>Always right, even when she isn't — especially then</div></div>
+        <div class="agree-item"><div class="agree-check locked">✓</div><div>Makes an ordinary Tuesday feel like a good day</div></div>
+        <div class="agree-item agree-final-row" onclick="toggleAgree()">
+          <div class="agree-check final" id="agree-final-check"></div>
+          <div><b>Officially agrees to stay his favorite person — no takebacks, no expiry</b></div>
+        </div>
+
+        <div class="agree-terms">
+          <span>Term: Forever</span>
+          <span>Notice period: None</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
+        <button id="agree-cert-btn" class="btn" style="width:100%" disabled onclick="downloadCertificate()">Download Certificate</button>
+        <div style="display:flex;justify-content:space-between">
+          <button class="btn-ghost btn-sm" onclick="goBackToLetter()">← Back</button>
+          <button id="agree-next-btn" class="btn-ghost btn-sm" disabled onclick="goTo('step-gallery')">Continue →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STEP 4 — VISION BOARD (pinterest-style masonry, final) ============ -->
+    <section id="step-gallery" style="display:none;flex:1;flex-direction:column;padding:28px 22px 24px;text-align:center;overflow-y:auto">
+      <div class="font-script fade-up" style="font-size:22px;color:#3a0f1a;margin-bottom:4px">every little moment, with you</div>
+      <div class="fade-up" style="font-size:10.5px;letter-spacing:1px;color:#cda5ae;text-transform:uppercase;margin-bottom:16px">pinned, just for her</div>
+
+      <div class="board-masonry">
+
+        <!-- focus photo 1 (user upload #1) -->
+        <div class="board-item fade-up">
+          <div class="board-photo focus" style="transform:rotate(-4deg)">
+            <div class="board-tape" style="transform:translateX(-50%) rotate(-6deg)"></div>
+            <img id="board-photo-0" src="" />
+            <div class="board-caption">My Favorite Person</div>
+          </div>
+        </div>
+
+        <!-- note -->
+        <div class="board-item fade-up" style="transform:rotate(2deg)">
+          <div class="board-note">
+            <h4>Reasons Why I Love You</h4>
+            <ul>
+              <li>You understand me like no one else</li>
+              <li>You make me smile every day</li>
+              <li>You're my peace in the chaos</li>
+              <li>You're my today &amp; all my tomorrows</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- focus photo 2 (user upload #2) -->
+        <div class="board-item fade-up">
+          <div class="board-photo focus" style="transform:rotate(3deg)">
+            <span class="board-clip">📎</span>
+            <img id="board-photo-1" src="" />
+            <div class="board-caption">My Happiness</div>
+          </div>
+        </div>
+
+        <!-- quote, full width -->
+        <div class="board-item full-span fade-up" style="padding:0 4px">
+          <div class="board-quote">You're not just my girlfriend — you're my best friend, my safe place, and my greatest blessing.</div>
+        </div>
+
+        <!-- focus photo 3 (user upload #3) -->
+        <div class="board-item fade-up">
+          <div class="board-photo focus" style="transform:rotate(-3deg)">
+            <div class="board-tape"></div>
+            <img id="board-photo-2" src="" />
+            <div class="board-caption">You + Me</div>
+          </div>
+        </div>
+
+        <!-- note -->
+        <div class="board-item fade-up" style="transform:rotate(-2deg)">
+          <div class="board-note">
+            <h4>With You</h4>
+            <ul>
+              <li>I laugh a little louder</li>
+              <li>I worry a little less</li>
+              <li>I smile a lot more</li>
+              <li>I love a lot deeper</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ribbon, full width -->
+        <div class="board-item full-span fade-up">
+          <div class="board-ribbon">
+            every moment with you is my favorite
+            <span class="font-script">I Love You 💕</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-top:26px" id="gallery-actions">
+        <button class="btn-ghost" onclick="goTo('step-agreement')">← Back</button>
+        <button class="btn" onclick="createFreeSurprise()">Download Surprise HTML →</button>
+      </div>
+      <button class="btn-ghost" style="margin-top:10px;width:100%" onclick="restartFlow()" id="gallery-restart">Start Over</button>
+    </section>
+
+  </div>
 </div>
-</section>
-<section class="letter">
-<div class="to">Dear <span id="nameInLetter">Chavi</span>,</div>
-<p id="message">As this new year begins, I just want you to know how special you are. Thank you for all the smiles, little moments, and memories. I hope the year ahead is kind to you and full of happiness.</p>
-<p>Here's to more laughter, more beautiful memories, and many more reasons to celebrate. 💗</p>
-<div class="sign">With love,<br><span id="sender">Vasu</span> ✨</div>
-</section>
-<div class="footer">Made with 💗 · Happy New Year 2027</div>
-</main>
+
 <script>
-/* EDIT THESE SETTINGS. Keep the asset paths matching the files in your repository. */
-const SURPRISE = {
-  recipient: "Chavi",
-  sender: "Vasu",
-  message: "As this new year begins, I just want you to know how special you are. Thank you for all the smiles, little moments, and memories. I hope the year ahead is kind to you and full of happiness.",
-  music: "assets/song.mp3"
-};
-document.getElementById("recipient").textContent = SURPRISE.recipient;
-document.getElementById("nameInLetter").textContent = SURPRISE.recipient;
-document.getElementById("sender").textContent = SURPRISE.sender;
-document.getElementById("message").textContent = SURPRISE.message;
-const audio = document.getElementById("bgMusic");
-const btn = document.getElementById("musicBtn");
-const hint = document.getElementById("musicHint");
-audio.src = SURPRISE.music;
-async function playMusic(){
-  try { await audio.play(); btn.textContent = "♫ Music playing"; hint.textContent = "Enjoy the music 💗"; }
-  catch(e) { btn.textContent = "♫ Tap to play music"; hint.textContent = "Your browser blocked autoplay. Tap the button once to start."; }
+/* ---------- config ---------- */
+const SUPABASE_URL = 'https://sdllonxgnaxlyvtowfku.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNkbGxvbnhnbmF4bHl2dG93Zmt1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxMzk3OTQsImV4cCI6MjEwMDcxNTc5NH0.tn2vWiph6mAv7VKdM4Hl8_VtegmDbfTvZirxiZovL4M';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const RAZORPAY_KEY = 'rzp_live_SmizRaPApu81ZS';
+const BASE_PRICE = 99;
+const COUPONS = { 'FAHH': 0, 'FAHH1': 1, 'LOVE': 59, 'ANJ50': 59 };
+const PHOTO_COUNT = 3; // photos collected from the user for the vision board's focus spots
+
+/* ---------- state ---------- */
+let state = { recipient:'', sender:'', message:'', photos:[null,null,null], photoFiles:[null,null,null] };
+let activeSlot = null;
+let currentPrice = BASE_PRICE;
+let appliedCoupon = null;
+let isViewerMode = false;
+
+/* ---------- decorative corner cherries + scattered bow/heart icons ---------- */
+function cherrySVG(){
+  return `<svg viewBox="0 0 40 44" width="40" height="44" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 4 Q20 14 20 20" stroke="#e7b9c6" stroke-width="1.4" fill="none"/>
+    <path d="M12 6 Q20 2 28 6" stroke="#e7b9c6" stroke-width="1.4" fill="none"/>
+    <circle cx="14" cy="30" r="8" fill="#b83b5e"/>
+    <circle cx="26" cy="30" r="8" fill="#93304c"/>
+  </svg>`;
 }
-window.addEventListener("load", playMusic);
-btn.addEventListener("click", playMusic);
+(function initDeco(){
+  const tr=document.createElement('div'); tr.className='corner-deco corner-tr'; tr.innerHTML=cherrySVG();
+  const bl=document.createElement('div'); bl.className='corner-deco corner-bl'; bl.innerHTML=cherrySVG();
+  document.getElementById('frame').append(tr,bl);
+})();
+
+function bowHeartSVG(){
+  return `<svg viewBox="0 0 30 30" width="22" height="22"><path d="M15 8c-2-4-8-3-8 1 0 4 5 6 8 10 3-4 8-6 8-10 0-4-6-5-8-1z" fill="#ffffff"/></svg>`;
+}
+(function scatterIcons(){
+  const wrap = document.getElementById('frame-icons');
+  const positions = [[6,8],[88,6],[10,92],[90,90],[50,4],[4,50],[94,50],[50,95]];
+  positions.forEach(([x,y])=>{
+    const el=document.createElement('div');
+    el.style.left=x+'%'; el.style.top=y+'%'; el.style.transform='translate(-50%,-50%)';
+    el.innerHTML=bowHeartSVG();
+    wrap.appendChild(el);
+  });
+})();
+
+/* ---------- intake ---------- */
+function pickPhoto(idx){ activeSlot = idx; document.getElementById('file-input').click(); }
+
+function compressImage(file, maxDim=720, quality=0.68){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onerror = ()=> reject(new Error('Could not read file'));
+    reader.onload = (e)=>{
+      const img = new Image();
+      img.onerror = ()=> reject(new Error('Could not load image'));
+      img.onload = ()=>{
+        let w = img.width, h = img.height;
+        if(w > h && w > maxDim){ h = Math.round(h * maxDim / w); w = maxDim; }
+        else if(h >= w && h > maxDim){ w = Math.round(w * maxDim / h); h = maxDim; }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function dataUrlToBlob(dataUrl){
+  const [meta, b64] = dataUrl.split(',');
+  const mime = meta.match(/:(.*?);/)[1];
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+
+document.getElementById('file-input').addEventListener('change', async e=>{
+  const file = e.target.files[0];
+  const idx = activeSlot;
+  if(!file || idx===null) return;
+  const slot = document.querySelector(`.photo-slot[data-slot="${idx}"]`);
+  slot.innerHTML = `<span style="font-size:10px;color:#d9a9b5">optimizing…</span>`;
+  try{
+    const dataUrl = await compressImage(file);
+    state.photos[idx] = dataUrl;          // preview + localStorage-safe copy
+    state.photoFiles[idx] = dataUrl;      // uploaded as a blob at finalize time
+    slot.innerHTML = `<img src="${dataUrl}" />`;
+  }catch(err){
+    console.error(err);
+    slot.innerHTML = `<span style="font-size:10px;color:#c62828;text-align:center;padding:0 6px">couldn't read that photo — try another</span>`;
+  }
+  e.target.value = '';
+});
+
+function startPreview(){
+  const recipient = document.getElementById('in-recipient').value.trim();
+  const sender = document.getElementById('in-sender').value.trim();
+  const message = document.getElementById('in-message').value.trim();
+  if(!recipient || !sender || !message){
+    document.getElementById('intake-err').style.display='block';
+    return;
+  }
+  document.getElementById('intake-err').style.display='none';
+  state.recipient = recipient; state.sender = sender; state.message = message;
+
+  document.getElementById('notif-sender-name').textContent = sender;
+  document.getElementById('env-title').textContent = `Happy Girlfriend's Day`;
+  document.getElementById('env-photo').src = state.photos[0] || 'photo1.jpeg';
+  document.getElementById('letter-name').textContent = recipient;
+  document.getElementById('letter-sender').textContent = sender;
+  document.getElementById('agree-recipient-name').textContent = recipient || 'she';
+  populateBoard(state.photos);
+
+  goTo('step-notifications');
+}
+
+function goToPayment(){
+  currentPrice = BASE_PRICE;
+  appliedCoupon = null;
+  document.getElementById('pay-price').textContent = '₹' + currentPrice;
+  document.getElementById('pay-coupon-applied').style.display = 'none';
+  document.getElementById('in-coupon').value = '';
+  document.getElementById('coupon-err').style.display = 'none';
+  updatePayBtnLabel();
+
+  goTo('step-payment');
+}
+
+/* ---------- coupons ---------- */
+function applyCoupon(){
+  const code = document.getElementById('in-coupon').value.trim().toUpperCase();
+  const errEl = document.getElementById('coupon-err');
+  if(!code || !(code in COUPONS)){
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+  appliedCoupon = code;
+  currentPrice = COUPONS[code];
+  document.getElementById('pay-price').textContent = '₹' + currentPrice;
+  const appliedEl = document.getElementById('pay-coupon-applied');
+  appliedEl.style.display = 'block';
+  appliedEl.textContent = `"${code}" applied`;
+  updatePayBtnLabel();
+}
+function updatePayBtnLabel(){
+  document.getElementById('pay-btn').textContent = currentPrice === 0 ? 'Get Link — Free' : `Pay ₹${currentPrice} & Get Link`;
+}
+
+/* ---------- resilience helpers ---------- */
+const PENDING_KEY = 'gfday_pending_order_v1';
+
+function saveOrderLocal(order){
+  try{ localStorage.setItem(PENDING_KEY, JSON.stringify(order)); }catch(e){ console.warn('localStorage save failed', e); }
+}
+function loadOrderLocal(){
+  try{
+    const raw = localStorage.getItem(PENDING_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+function clearOrderLocal(){
+  try{ localStorage.removeItem(PENDING_KEY); }catch(e){}
+}
+
+async function withRetry(fn, { attempts=4, baseDelay=1000, onAttempt=null } = {}){
+  let lastErr;
+  for(let i=0;i<attempts;i++){
+    try{
+      if(onAttempt) onAttempt(i+1, attempts);
+      return await fn();
+    }catch(err){
+      lastErr = err;
+      console.warn(`Attempt ${i+1}/${attempts} failed:`, err);
+      if(i < attempts-1){
+        const delay = baseDelay * Math.pow(2, i) + Math.random()*300;
+        await new Promise(r=>setTimeout(r, delay));
+      }
+    }
+  }
+  throw lastErr;
+}
+
+function setLoadingText(msg){
+  const el = document.getElementById('pay-loading-text');
+  if(el) el.textContent = msg;
+}
+
+function ensureRazorpayLoaded(){
+  return new Promise((resolve, reject)=>{
+    if(window.Razorpay) return resolve();
+    const existing = document.querySelector('script[src*="checkout.razorpay.com"]');
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = ()=> window.Razorpay ? resolve() : reject(new Error('Razorpay failed to initialize'));
+    script.onerror = ()=> reject(new Error('Could not load payment gateway — check your connection'));
+    if(existing){
+      // give the original tag a moment before assuming it failed
+      setTimeout(()=> window.Razorpay ? resolve() : document.head.appendChild(script), 800);
+    } else {
+      document.head.appendChild(script);
+    }
+  });
+}
+
+/* ---------- payment ---------- */
+async function handlePayment(){
+  // don't let a slow tap fire twice
+  const btn = document.getElementById('pay-btn');
+  if(btn.disabled) return;
+
+  if(currentPrice === 0){
+    const order = {
+      paymentId: 'free_' + crypto.randomUUID(),
+      recipient: state.recipient, sender: state.sender, message: state.message,
+      photos: state.photoFiles, price: currentPrice, coupon: appliedCoupon, ts: Date.now()
+    };
+    saveOrderLocal(order);
+    finalizeSurprise(order);
+    return;
+  }
+
+  btn.disabled = true;
+  document.getElementById('pay-fail').style.display = 'none';
+  try{
+    await ensureRazorpayLoaded();
+  }catch(err){
+    btn.disabled = false;
+    alert(err.message || "Couldn't load the payment gateway. Check your connection and try again.");
+    return;
+  }
+  btn.disabled = false;
+
+  const rzp = new Razorpay({
+    key: RAZORPAY_KEY,
+    amount: currentPrice * 100,
+    currency: 'INR',
+    name: "Girlfriend's Day Surprise",
+    description: `Surprise for ${state.recipient}`,
+    handler: function(response){
+      // payment is confirmed — persist immediately, before any upload/DB call,
+      // so a lost connection or closed tab can never lose a paid order
+      const order = {
+        paymentId: response.razorpay_payment_id,
+        recipient: state.recipient, sender: state.sender, message: state.message,
+        photos: state.photoFiles, price: currentPrice, coupon: appliedCoupon, ts: Date.now()
+      };
+      saveOrderLocal(order);
+      finalizeSurprise(order);
+    },
+    modal: {
+      ondismiss: function(){ btn.disabled = false; }
+    },
+    theme: { color: '#b83b5e' }
+  });
+  rzp.on('payment.failed', function(resp){
+    btn.disabled = false;
+    alert("Payment didn't go through: " + (resp.error && resp.error.description ? resp.error.description : 'please try again.'));
+  });
+  rzp.open();
+}
+
+/* ---------- finalize: upload photos, save row, build link — resumable & retried ---------- */
+let finalizeInFlight = false;
+
+async function finalizeSurprise(order){
+  if(finalizeInFlight) return;
+  finalizeInFlight = true;
+
+  document.getElementById('pay-btn').disabled = true;
+  document.getElementById('pay-fail').style.display = 'none';
+  document.getElementById('pay-loading').style.display = 'flex';
+  setLoadingText('Checking your order…');
+
+  try{
+    // idempotency: if this payment already produced a row (e.g. a previous
+    // attempt got the DB insert through but failed before showing the link),
+    // reuse it instead of uploading again or double-billing the DB.
+    const existing = await withRetry(
+      ()=> sb.from('girlfriends_day').select('*').eq('payment_id', order.paymentId).limit(1),
+      { attempts: 2, baseDelay: 700 }
+    );
+    let row = existing.data && existing.data[0];
+
+    let urls;
+    if(row){
+      urls = [row.photo1, row.photo2, row.photo3];
+    } else {
+      urls = [];
+      for(let i=0;i<PHOTO_COUNT;i++){
+        if(!order.photos[i]){
+          urls.push(''); // no photo picked for this focus spot
+          continue;
+        }
+        setLoadingText(`Uploading photo ${i+1} of ${PHOTO_COUNT}…`);
+        const blob = dataUrlToBlob(order.photos[i]);
+        const path = `${crypto.randomUUID()}.jpg`;
+        await withRetry(async ()=>{
+          const { error: upErr } = await sb.storage.from('photos').upload(path, blob, { contentType: 'image/jpeg' });
+          if(upErr) throw upErr;
+        }, { attempts: 4, baseDelay: 1000, onAttempt: (n,total)=> n>1 && setLoadingText(`Uploading photo ${i+1} of ${PHOTO_COUNT} (retry ${n}/${total})…`) });
+        const { data: pub } = sb.storage.from('photos').getPublicUrl(path);
+        urls.push(pub.publicUrl);
+      }
+
+      setLoadingText('Saving your surprise…');
+      row = await withRetry(async ()=>{
+        const { data, error: dbErr } = await sb.from('girlfriends_day').insert({
+          recipient: order.recipient,
+          sender: order.sender,
+          message: order.message,
+          photo1: urls[0],
+          photo2: urls[1],
+          photo3: urls[2],
+          price: order.price,
+          coupon: order.coupon,
+          payment_id: order.paymentId,
+          paid: true
+        }).select().single();
+        if(dbErr) throw dbErr;
+        return data;
+      }, { attempts: 4, baseDelay: 1000, onAttempt: (n,total)=> n>1 && setLoadingText(`Saving your surprise (retry ${n}/${total})…`) });
+    }
+
+    const link = `${location.origin}${location.pathname}?id=${row.id}`;
+
+    document.getElementById('out-link').value = link;
+
+    document.getElementById('notif-sender-name').textContent = order.sender;
+    document.getElementById('env-title').textContent = `Happy Girlfriend's Day`;
+    document.getElementById('env-photo').src = urls[0] || 'photo1.jpeg';
+    document.getElementById('letter-name').textContent = order.recipient;
+    document.getElementById('letter-sender').textContent = order.sender;
+    document.getElementById('agree-recipient-name').textContent = order.recipient || 'she';
+    state.message = order.message;
+    state.photos = urls;
+    populateBoard(state.photos);
+
+    clearOrderLocal();
+    document.getElementById('resume-banner').style.display = 'none';
+    goTo('step-linkout');
+  }catch(err){
+    console.error(err);
+    // order stays in localStorage — nothing is lost, user can retry any time
+    document.getElementById('pay-fail').style.display = 'block';
+  }finally{
+    finalizeInFlight = false;
+    document.getElementById('pay-btn').disabled = false;
+    document.getElementById('pay-loading').style.display = 'none';
+  }
+}
+
+function retryFinalize(){
+  const order = loadOrderLocal();
+  if(!order){
+    document.getElementById('pay-fail').style.display = 'none';
+    return;
+  }
+  finalizeSurprise(order);
+}
+
+function resumePendingOrder(){
+  const order = loadOrderLocal();
+  if(!order) return;
+  state.recipient = order.recipient; state.sender = order.sender; state.message = order.message;
+  goTo('step-payment');
+  currentPrice = order.price; appliedCoupon = order.coupon;
+  document.getElementById('pay-price').textContent = '₹' + currentPrice;
+  updatePayBtnLabel();
+  finalizeSurprise(order);
+}
+function discardPendingOrder(){
+  if(!confirm('Discard this paid order? This cannot be undone.')) return;
+  clearOrderLocal();
+  document.getElementById('resume-banner').style.display = 'none';
+}
+
+function copyLink(){
+  const inp = document.getElementById('out-link');
+  inp.select();
+  navigator.clipboard.writeText(inp.value).then(()=>{
+    const msg = document.getElementById('copy-msg');
+    msg.style.display = 'block';
+    setTimeout(()=> msg.style.display='none', 1800);
+  });
+}
+
+/* ---------- notification tap ---------- */
+function openNotification(){
+  goTo('step-envelope');
+}
+
+/* ---------- envelope ---------- */
+function openEnvelope(){
+  document.getElementById('env-flap').style.transform = 'scaleY(0)';
+  document.getElementById('env-hint').textContent = 'opening...';
+  setTimeout(()=> goTo('step-gif'), 550);
+}
+
+/* ---------- vision board: fills the 3 "focus" slots with the user's uploads.
+   The 2 secondary photos (photo.jpeg, photo1.jpeg) are static in the HTML. ---------- */
+function populateBoard(photos){
+  for(let i=0;i<PHOTO_COUNT;i++){
+    const img = document.getElementById(`board-photo-${i}`);
+    if(img) img.src = photos[i] || 'photo1.jpeg';
+  }
+}
+
+/* ---------- letter typewriter ---------- */
+let letterTypeTimer = null;
+function typewriterLetter(text){
+  const textEl = document.getElementById('letter-body-text');
+  const cursorEl = document.getElementById('letter-cursor');
+  const bodyEl = document.getElementById('letter-body');
+  if(!textEl) return;
+  if(letterTypeTimer){ clearInterval(letterTypeTimer); letterTypeTimer = null; }
+  textEl.textContent = '';
+  cursorEl.style.display = 'inline-block';
+  const chars = Array.from(text || '');
+  let i = 0;
+  letterTypeTimer = setInterval(()=>{
+    textEl.textContent += chars[i] || '';
+    i++;
+    bodyEl.scrollTop = bodyEl.scrollHeight;
+    if(i >= chars.length){
+      clearInterval(letterTypeTimer);
+      letterTypeTimer = null;
+      cursorEl.style.display = 'none';
+    }
+  }, 24);
+}
+
+/* ---------- certification agreement checkbox ---------- */
+let agreeChecked = false;
+function toggleAgree(){
+  agreeChecked = !agreeChecked;
+  const box = document.getElementById('agree-final-check');
+  const certBtn = document.getElementById('agree-cert-btn');
+  const nextBtn = document.getElementById('agree-next-btn');
+  box.classList.toggle('checked', agreeChecked);
+  box.textContent = agreeChecked ? '✓' : '';
+  certBtn.disabled = !agreeChecked;
+  nextBtn.disabled = !agreeChecked;
+}
+function resetAgreement(){
+  agreeChecked = false;
+  const box = document.getElementById('agree-final-check');
+  if(box){ box.classList.remove('checked'); box.textContent = ''; }
+  const certBtn = document.getElementById('agree-cert-btn');
+  const nextBtn = document.getElementById('agree-next-btn');
+  if(certBtn) certBtn.disabled = true;
+  if(nextBtn) nextBtn.disabled = true;
+}
+function goBackToLetter(){
+  resetAgreement();
+  goTo('step-letter');
+}
+
+/* ---------- certificate: rendered on a canvas, then dropped into a PDF ---------- */
+function wrapCanvasText(ctx, text, cx, y, maxWidth, lineHeight){
+  const words = text.split(' ');
+  let line = '';
+  const lines = [];
+  for(const word of words){
+    const test = line ? line + ' ' + word : word;
+    if(ctx.measureText(test).width > maxWidth && line){
+      lines.push(line);
+      line = word;
+    } else {
+      line = test;
+    }
+  }
+  if(line) lines.push(line);
+  lines.forEach((l,i)=> ctx.fillText(l, cx, y + i*lineHeight));
+  return lines.length;
+}
+
+async function downloadCertificate(){
+  const btn = document.getElementById('agree-cert-btn');
+  const original = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Preparing…';
+  try{
+    await Promise.all([
+      document.fonts.load('700 52px "Dancing Script"'),
+      document.fonts.load('600 30px "Dancing Script"'),
+      document.fonts.load('italic 700 34px "Playfair Display"'),
+      document.fonts.load('700 16px "Playfair Display"'),
+      document.fonts.load('600 16px "Inter"'),
+      document.fonts.load('500 14px "Inter"'),
+      document.fonts.load('700 13px "Inter"')
+    ]);
+    await document.fonts.ready;
+
+    const GOLD = '#c9a227';
+    const MAROON = '#8a1f3b';
+    const INK = '#3a0f1a';
+    const ROSE = '#b83b5e';
+    const w = 1000, h = 1360;
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    const sender = state.sender || 'Him';
+    const recipient = state.recipient || 'Her';
+
+    // cream paper
+    ctx.fillStyle = '#fff8ee';
+    ctx.fillRect(0,0,w,h);
+
+    // outer maroon border + inner gold line, like a proper keepsake
+    ctx.lineWidth = 10; ctx.strokeStyle = MAROON;
+    ctx.strokeRect(30,30,w-60,h-60);
+    ctx.lineWidth = 2; ctx.strokeStyle = GOLD;
+    ctx.strokeRect(48,48,w-96,h-96);
+
+    // small scroll flourish in each corner
+    function flourish(x,y,sx,sy){
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(sx,sy);
+      ctx.strokeStyle = '#a9a9a9';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0,40); ctx.quadraticCurveTo(10,0,55,0);
+      ctx.moveTo(10,50); ctx.quadraticCurveTo(20,15,58,12);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(20,20,4,0,Math.PI*2); ctx.stroke();
+      ctx.restore();
+    }
+    flourish(64,64,1,1);
+    flourish(w-64,64,-1,1);
+    flourish(64,h-64,1,-1);
+    flourish(w-64,h-64,-1,-1);
+
+    ctx.textAlign = 'center';
+
+    // two overlapping outline hearts up top
+    function heart(cx,cy,size,color){
+      ctx.save();
+      ctx.translate(cx,cy);
+      ctx.beginPath();
+      const s = size;
+      ctx.moveTo(0, s*0.3);
+      ctx.bezierCurveTo(-s*0.5,-s*0.4, -s,s*0.2, 0,s);
+      ctx.bezierCurveTo(s,s*0.2, s*0.5,-s*0.4, 0,s*0.3);
+      ctx.closePath();
+      ctx.lineWidth = 3; ctx.strokeStyle = color; ctx.stroke();
+      ctx.restore();
+    }
+    heart(w/2-18, 116, 34, ROSE);
+    heart(w/2+18, 116, 34, GOLD);
+
+    ctx.font = '600 13px "Inter"'; ctx.fillStyle = '#b8718a';
+    ctx.fillText('EXHIBIT LOVE', w/2, 178);
+
+    ctx.font = 'italic 700 34px "Playfair Display"'; ctx.fillStyle = INK;
+    wrapCanvasText(ctx, 'Certificate of Official Girlfriend-ness', w/2, 222, w-260, 42);
+
+    ctx.font = '500 14px "Inter"'; ctx.fillStyle = ROSE;
+    ctx.fillText('Awarded With Full Honors, No Objections Raised', w/2, 288);
+
+    ctx.strokeStyle = MAROON; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(w/2-110,306); ctx.lineTo(w/2+110,306); ctx.stroke();
+
+    ctx.font = '500 15px "Inter"'; ctx.fillStyle = '#4a2530';
+    ctx.fillText('This is to certify that, before this document and the group chat,', w/2, 344);
+
+    ctx.font = '700 52px "Dancing Script"'; ctx.fillStyle = ROSE;
+    ctx.fillText(recipient, w/2, 408);
+
+    ctx.font = '500 16px "Inter"'; ctx.fillStyle = '#4a2530';
+    wrapCanvasText(ctx, 'has been unanimously appointed Chief Vibe Officer, Head of Cuddles, and Most Important Person — a title with no vacancy and no competition.', w/2, 448, w-260, 25);
+
+    // articles, left-aligned like a real contract
+    const articles = [
+      ['Article I — Duties', 'Mandatory hand-holding, weekend cuddle shifts, and hearing every joke like it\u2019s the first time.'],
+      ['Article II — Perks', 'Full veto power on movie night, the last bite of everything, and unlimited good-morning texts.'],
+      ['Article III — Term', 'Effective immediately, no renewal needed — this one just keeps going on its own.']
+    ];
+    let ay = 555;
+    ctx.textAlign = 'left';
+    articles.forEach(([title, body])=>{
+      ctx.font = '700 16px "Playfair Display"'; ctx.fillStyle = MAROON;
+      ctx.fillText(title, 110, ay);
+      ctx.font = '500 14px "Inter"'; ctx.fillStyle = '#4a2530';
+      const lines = wrapCanvasText(ctx, body, 110, ay+24, w-220, 21);
+      ay += 46 + Math.max(0, lines-1)*21;
+    });
+    ctx.textAlign = 'center';
+
+    // gold seal
+    ctx.beginPath();
+    ctx.arc(w/2, h-268, 68, 0, Math.PI*2);
+    ctx.fillStyle = '#f3d98a';
+    ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = GOLD; ctx.stroke();
+    ctx.font = '700 12px "Inter"'; ctx.fillStyle = INK;
+    ctx.fillText('100% APPROVED', w/2, h-274);
+    ctx.fillText('NO RETURNS', w/2, h-256);
+
+    // torn "stamp of approval" badge, bottom-left
+    ctx.save();
+    ctx.translate(150, h-188);
+    ctx.rotate(-0.16);
+    ctx.strokeStyle = ROSE; ctx.lineWidth = 2; ctx.setLineDash([4,3]);
+    ctx.strokeRect(-72,-32,144,64);
+    ctx.setLineDash([]);
+    ctx.font = '700 13px "Inter"'; ctx.fillStyle = ROSE;
+    ctx.fillText('STAMP OF', 0, -8);
+    ctx.fillText('APPROVAL', 0, 10);
+    ctx.font = '500 10px "Inter"'; ctx.fillStyle = '#b8718a';
+    ctx.fillText('best of the best', 0, 27);
+    ctx.restore();
+
+    // signature line, bottom-right
+    ctx.textAlign = 'left';
+    ctx.strokeStyle = '#4a2530'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(w-330, h-172); ctx.lineTo(w-110, h-172); ctx.stroke();
+    ctx.font = '600 30px "Dancing Script"'; ctx.fillStyle = MAROON;
+    ctx.fillText(sender, w-320, h-186);
+    ctx.font = '500 12px "Inter"'; ctx.fillStyle = '#b8718a';
+    ctx.fillText('by order of', w-330, h-152);
+
+    const dateStr = new Date().toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' });
+    ctx.font = '500 13px "Inter"'; ctx.fillStyle = '#b8718a';
+    ctx.fillText('Executed on ' + dateStr, 110, h-96);
+
+    ctx.textAlign = 'center';
+    ctx.font = '400 10px "Inter"'; ctx.fillStyle = '#cda5ae';
+    ctx.fillText('Terms and conditions apply. None of them are enforceable in any court. All of them are true.', w/2, h-60);
+
+    const dataUrl = canvas.toDataURL('image/png');
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation:'portrait', unit:'px', format:[w,h] });
+    pdf.addImage(dataUrl, 'PNG', 0, 0, w, h);
+    pdf.save(`girlfriend-certificate-${(state.recipient || 'certificate').replace(/\s+/g,'-').toLowerCase()}.pdf`);
+  }catch(err){
+    console.error('Certificate generation failed', err);
+    alert("Couldn't generate the certificate — try again.");
+  }finally{
+    btn.disabled = !agreeChecked;
+    btn.textContent = original;
+  }
+}
+
+/* ---------- clock (decorative, real local time) ---------- */
+(function tickClock(){
+  const el = document.getElementById('notif-clock');
+  function upd(){
+    const d = new Date();
+    let h = d.getHours()%12; if(h===0) h=12;
+    const m = String(d.getMinutes()).padStart(2,'0');
+    if(el) el.textContent = `${h}:${m}`;
+  }
+  upd(); setInterval(upd, 15000);
+})();
+
+/* ---------- nav ---------- */
+function goTo(id){
+  ['step-intake','step-payment','step-linkout','step-notifications','step-envelope','step-gif','step-letter','step-agreement','step-gallery','step-bootload'].forEach(s=>{
+    document.getElementById(s).style.display = 'none';
+  });
+  const el = document.getElementById(id);
+  el.style.display = 'flex';
+  el.classList.remove('fade-up'); void el.offsetWidth; el.classList.add('fade-up');
+  if(id === 'step-letter') typewriterLetter(state.message);
+}
+function restartFlow(){
+  document.getElementById('env-flap').style.transform = 'scaleY(1)';
+  document.getElementById('env-hint').textContent = 'tap to open';
+  resetAgreement();
+  goTo('step-intake');
+}
+function goBackTo(id){
+  // stepping back through the envelope must reset it, otherwise it looks
+  // already-opened next time it's shown
+  document.getElementById('env-flap').style.transform = 'scaleY(1)';
+  document.getElementById('env-hint').textContent = 'tap to open';
+  goTo(id);
+}
+
+/* ---------- viewer mode: ?id=<row uuid> (new, short) or ?d=<base64 payload> (legacy) ---------- */
+function renderViewer(recipient, sender, message, photos){
+  isViewerMode = true;
+  state.recipient = recipient;
+  state.sender = sender;
+  state.message = message;
+  state.photos = photos;
+
+  document.getElementById('notif-sender-name').textContent = sender;
+  document.getElementById('env-title').textContent = `Happy Girlfriend's Day`;
+  document.getElementById('env-photo').src = photos[0] || 'photo1.jpeg';
+  document.getElementById('letter-name').textContent = recipient;
+  document.getElementById('letter-sender').textContent = sender;
+  document.getElementById('agree-recipient-name').textContent = recipient || 'she';
+  populateBoard(photos);
+
+  document.getElementById('gallery-actions').innerHTML = '<button class="btn-ghost" onclick="goTo(\'step-agreement\')">← Back</button>';
+  document.getElementById('gallery-restart').style.display = 'none';
+  document.getElementById('notif-edit-btn').style.display = 'none';
+  document.getElementById('env-edit-btn').style.display = 'none';
+  goTo('step-notifications');
+}
+
+(async function initViewer(){
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const d = params.get('d');
+
+  function bootError(msg){
+    document.getElementById('bootload-spinner').style.display = 'none';
+    document.getElementById('bootload-text').textContent = msg;
+    document.getElementById('bootload-retry').style.display = 'inline-block';
+  }
+
+  if(id){
+    try{
+      const { data, error } = await withRetry(
+        ()=> sb.from('girlfriends_day').select('*').eq('id', id).eq('paid', true).single(),
+        { attempts: 3, baseDelay: 800 }
+      );
+      if(error || !data) throw error || new Error('not found');
+      document.documentElement.classList.remove('viewer-boot');
+      renderViewer(data.recipient, data.sender, data.message, [data.photo1, data.photo2, data.photo3]);
+    }catch(err){
+      console.error('Could not load surprise', err);
+      bootError("Hmm, this link isn't loading. Check your connection and try again.");
+    }
+    return;
+  }
+
+  if(d){
+    try{
+      const payload = JSON.parse(decodeURIComponent(escape(atob(d))));
+      document.documentElement.classList.remove('viewer-boot');
+      renderViewer(payload.r, payload.s, payload.m, payload.p);
+    }catch(err){
+      console.error('Bad link payload', err);
+      bootError("This link looks broken. Ask for a new one.");
+    }
+    return;
+  }
+
+  // creator flow — surface any unfinished paid order so it's never silently lost
+  if(loadOrderLocal()) document.getElementById('resume-banner').style.display = 'block';
+})();
+
 </script>
+<script>
+/* Photos: same for everyone: photo, p4, p5. gf+bf: p1-p3, p6 (bf) / p7 (gf).
+   Friends: f1-f4. Parents: fa1-fa4. Siblings: s1-s4. */
+const FRIEND={p1:"f1",p2:"f2",p3:"f3",p6:"f4"};
+const PARENT={p1:"fa1",p2:"fa2",p3:"fa3",p6:"fa4"};
+const SIBLING={p1:"s1",p2:"s2",p3:"s3",p6:"s4"};
+const PEOPLE={
+ gf:{label:"Girlfriend",icon:"💗",group:"Love",base:"Love",swap:{p6:"p7"}},
+ bf:{label:"Boyfriend",icon:"💙",group:"Love",base:"Love",male:true},
+ ffriend:{label:"Female friend",icon:"🌸",group:"Friends",base:"Bestie",swap:FRIEND},
+ mfriend:{label:"Male friend",icon:"😎",group:"Friends",base:"Bestie",swap:FRIEND,male:true},
+ mother:{label:"Mother",icon:"🌷",group:"Family",base:"Family",swap:PARENT},
+ father:{label:"Father",icon:"☕",group:"Family",base:"Family",swap:PARENT,male:true},
+ sister:{label:"Sister",icon:"🎀",group:"Family",base:"Family",swap:SIBLING},
+ brother:{label:"Brother",icon:"🎮",group:"Family",base:"Family",swap:SIBLING,male:true}
+};
+
+/* TEXT for each person: edit jokes here */
+const COPY={
+ "gf": {
+  "done": [
+   "Says “5 minutes” and means a full Netflix season",
+   "Is “not hungry”, then finishes my fries",
+   "“I’m not angry” has never once been true",
+   "Has 400 selfies and still nothing to post"
+  ],
+  "bags": [
+   "“I have nothing to wear”",
+   "replaying one text 37 times",
+   "“no no, you go, have fun”",
+   "crying, then saying it’s the AC"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "that smile. then asked for 20 retakes."
+   ],
+   [
+    "Exhibit B",
+    "acting innocent after starting the fight."
+   ],
+   [
+    "Exhibit C",
+    "my favourite notification, in person."
+   ]
+  ],
+  "after": [
+   "Photos clicked: 86. Approved by madam: 1.",
+   "“Don’t post this” has been noted.",
+   "“I look fat in this” has been rejected."
+  ],
+  "agree": "I agree to admit {n} was right, at least once before 2030",
+  "tape": "had food? ✺ text me when you reach ✺ miss you ✺ ",
+  "end": "In 2027: less “hmm”, more video calls, same us.",
+  "letter": "Okay, no jokes for one minute.\n\n2026 had bad network, silly fights and a lot of “nothing”. It also had you, so I’d call it a good year.\n\nYou’re the person I want to tell things to first, even the useless ones. In 2027 I want more of your long stories."
+ },
+ "bf": {
+  "done": [
+   "Says “on my way” while still in a towel",
+   "Replies “hmm” to a 14-line message, poetically",
+   "Loses every argument, then calls it a “draw”",
+   "Can find any game update, never the ketchup"
+  ],
+  "bags": [
+   "“just 5 minutes”",
+   "“my phone was on silent”",
+   "acting fine when clearly not fine",
+   "“you decide” then rejecting it"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "looking decent. rare footage."
+   ],
+   [
+    "Exhibit B",
+    "zero idea this photo was being taken."
+   ],
+   [
+    "Exhibit C",
+    "annoying. still my favourite."
+   ]
+  ],
+  "after": [
+   "Photos of me he took: blurry. All of them.",
+   "Expressions available: one.",
+   "He will say “nice” without looking."
+  ],
+  "agree": "I agree to actually listen to {n}, not just nod professionally",
+  "tape": "left or not? ✺ be honest ✺ reply na ✺ miss you ✺ ",
+  "end": "In 2027: faster replies, better photos of me, same us.",
+  "letter": "One serious minute, then you can go back to your game.\n\nYou act like nothing affects you, but I notice when you’re tired and still ask about my day. I notice the waiting, the drops home, the “text when you reach”.\n\nIn 2027 you can tell me the hard stuff too. I’m here."
+ },
+ "ffriend": {
+  "done": [
+   "“Ready in 2 mins” is her longest running fiction",
+   "Has nothing to wear, owns a small mall",
+   "Texted the ex “just to check something”",
+   "Saves my worst photos for emergencies"
+  ],
+  "bags": [
+   "“I’m on the way” (on the bed)",
+   "the situationship that never had a name",
+   "900 screenshots “for later”",
+   "saying sorry to people who bumped into her"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "candid. after only 30 attempts."
+   ],
+   [
+    "Exhibit B",
+    "this face means gossip is loading."
+   ],
+   [
+    "Exhibit C",
+    "my unpaid therapist, off duty."
+   ]
+  ],
+  "after": [
+   "The Goa plan is still in the group chat.",
+   "Group photo approval: pending since March.",
+   "She checked only herself in this one."
+  ],
+  "agree": "I agree to ignore {n}’s advice and then cry to {n} about it",
+  "tape": "listen na ✺ guess what? ✺ don’t tell anyone ✺ ",
+  "end": "In 2027 the Goa plan happens. Or at least the café one.",
+  "letter": "Listen, one serious minute.\n\nThis year you heard the same problem from me so many times and never once said “again?”. Okay, once. Fair.\n\nThank you for being the first person I screenshot things to. In 2027 I want good gossip and good things for you."
+ },
+ "mfriend": {
+  "done": [
+   "“Bro I’ll pay you back” since the Stone Age",
+   "Has a startup idea every week, zero by Monday",
+   "Calls it a “diet” between two biryanis",
+   "Says “trust me” right before the disaster"
+  ],
+  "bags": [
+   "“next month for sure, bro”",
+   "the Goa trip",
+   "checking the ex’s status “by mistake”",
+   "“all good” when it isn’t"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "looking responsible. completely fake."
+   ],
+   [
+    "Exhibit B",
+    "this was right before the bad idea."
+   ],
+   [
+    "Exhibit C",
+    "brother in name, headache in practice."
+   ]
+  ],
+  "after": [
+   "Money owed: he has “no memory of this”.",
+   "Who paid that day? Not him.",
+   "Goa: still loading."
+  ],
+  "agree": "I agree to repay {n} in this lifetime, or at least pretend to",
+  "tape": "bro ✺ where are you ✺ treat when ✺ what’s the scene ✺ ",
+  "end": "In 2027 you pay at least once. Manifesting.",
+  "letter": "Bro, one serious minute, don’t make it weird.\n\nYou showed up this year, mostly late, but you showed up. Half my stupid stories have you in them and the other half I told you first.\n\nIn 2027 I hope things work out for you. And if they don’t, chai is on me."
+ },
+ "mother": {
+  "done": [
+   "Calls 7 times, then asks why I sound busy",
+   "“Eat one more” is not a request, it’s law",
+   "Finds in 3 seconds what I “searched everywhere” for",
+   "Forwards every health tip on the internet"
+  ],
+  "bags": [
+   "worrying when I don’t pick up in one ring",
+   "saving the good cups for guests who never come",
+   "“don’t worry about me, you all eat”",
+   "doing everything alone, then saying nobody helps"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "the face that knows I haven’t eaten."
+   ],
+   [
+    "Exhibit B",
+    "photo taken after “not now, my hair is a mess”."
+   ],
+   [
+    "Exhibit C",
+    "the actual head of this house."
+   ]
+  ],
+  "after": [
+   "Number of boxes in the fridge: classified.",
+   "She zoomed in and only checked on me.",
+   "The ice cream box still has coriander in it."
+  ],
+  "agree": "I agree to say I ate, {n}, even when it was only chips",
+  "tape": "eat something ✺ wear a sweater ✺ keep that phone ✺ ",
+  "end": "In 2027 you rest first. We’ll manage. Mostly.",
+  "letter": "Maa, I don’t say this properly, so I’m writing it.\n\nYou ask if I’ve eaten even when we’ve just fought. You remember everything for everyone and act like it’s nothing. It isn’t.\n\nIn 2027 eat hot food, sit down once in a while, and buy something only for yourself."
+ },
+ "father": {
+  "done": [
+   "Treats the AC remote as national property",
+   "“Money doesn’t grow on trees”, daily episode",
+   "Asleep on the sofa, still “watching that”",
+   "Zooms into photos and types with one finger"
+  ],
+  "bags": [
+   "carrying every tension quietly",
+   "“this phone still works, why buy a new one”",
+   "skipping the doctor because “it’s nothing”",
+   "typing with one finger, in full anger"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "smiling. someone please frame this."
+   ],
+   [
+    "Exhibit B",
+    "standard passport-photo face, on holiday."
+   ],
+   [
+    "Exhibit C",
+    "the man who says nothing and does everything."
+   ]
+  ],
+  "after": [
+   "He asked how much this website cost.",
+   "Photo pose: attention. Always.",
+   "He will see this and say “okay, good”."
+  ],
+  "agree": "I agree to switch off the fan before {n} files a case",
+  "tape": "switch off the light ✺ when are you coming? ✺ need money? ✺ ",
+  "end": "In 2027 you get that checkup done. No arguing.",
+  "letter": "Papa, this is awkward for both of us, so I’ll be quick.\n\nYou rarely say much. But the lift to the station, the “do you have money?”, the waiting up: I got all of it.\n\nIn 2027 look after your health and spend something on yourself without checking the price twice."
+ },
+ "sister": {
+  "done": [
+   "Borrows my things with a lifetime validity",
+   "Screams first, explains never",
+   "Reports me to mummy with bonus details",
+   "Takes 90 minutes to look “effortless”"
+  ],
+  "bags": [
+   "“did you take my charger?”",
+   "keeping receipts of my mistakes from 2014",
+   "“I have nothing to wear”",
+   "acting like she doesn’t care (she does)"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "angelic. do not be fooled."
+   ],
+   [
+    "Exhibit B",
+    "plotting something. look at the eyes."
+   ],
+   [
+    "Exhibit C",
+    "built-in best friend, factory defects included."
+   ]
+  ],
+  "after": [
+   "This top was not hers.",
+   "She has already asked to delete it.",
+   "Mummy’s favourite, allegedly."
+  ],
+  "agree": "I agree to return {n}’s stuff. Lol. Just kidding.",
+  "tape": "mummyyy ✺ don’t touch my things ✺ listen na ✺ ",
+  "end": "In 2027 you return one thing. Just one.",
+  "letter": "Okay, don’t screenshot this.\n\nWe fight over chargers and the window seat, but you’re the only one who gets our family jokes without explanation.\n\nIn 2027 I hope you get what you’re working for. I’ll still annoy you, that’s free."
+ },
+ "brother": {
+  "done": [
+   "“I didn’t touch it” while still holding it",
+   "Contributes to housework purely as a rumour",
+   "Charges a fee to bring one glass of water",
+   "Believes deodorant counts as a bath"
+  ],
+  "bags": [
+   "“last game, promise”",
+   "sleeping at 4, waking at “afternoon”",
+   "the pile of clothes on the chair",
+   "“how would I know” as a personality"
+  ],
+  "mem": [
+   [
+    "Exhibit A",
+    "bathed and dressed. must be a wedding."
+   ],
+   [
+    "Exhibit B",
+    "thinks he looks like a hero."
+   ],
+   [
+    "Exhibit C",
+    "menace since birth. ours though."
+   ]
+  ],
+  "after": [
+   "Room cleanliness: not photographed for safety.",
+   "He took one photo of me. Eyes closed.",
+   "Still owes me ₹50 from Rakhi."
+  ],
+  "agree": "I agree to fight {n} for the remote with full dignity: none",
+  "tape": "get me water ✺ give the remote ✺ mummy’s calling ✺ ",
+  "end": "In 2027 you get your own water. Big year.",
+  "letter": "One serious minute, no making faces.\n\nYou irritate me daily and the house is weirdly quiet when you’re not doing it. I notice when you stick up for me and then pretend you didn’t.\n\nIn 2027 I hope you figure your things out. Ask me if you’re stuck."
+ }
+};
+for(const k in COPY)Object.assign(PEOPLE[k],COPY[k]);
+
+/* COLOURS: lavender by default, mint for male */
+document.head.insertAdjacentHTML("beforeend",`<style>
+:root{--ink:#352c52;--blue:#6f55b5;--pink:#ddd2f6;--lemon:#cdbdf1;--mint:#e8e0fa;--lilac:#f1edfa;--grid:#9580cc33}
+:root[data-theme=mint]{--ink:#233a40;--blue:#3f7d6c;--pink:#c9e5da;--lemon:#add8c7;--mint:#dff1e9;--lilac:#edf6f2;--grid:#56908026}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px)}
+body:before{background-image:linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+.box,#ddlist{border:1.5px solid color-mix(in srgb,var(--blue) 30%,white);box-shadow:0 16px 40px color-mix(in srgb,var(--ink) 12%,transparent)}
+input,textarea{border:1.5px solid color-mix(in srgb,var(--blue) 35%,white)}
+button{border-width:1.5px;box-shadow:3px 3px 0 var(--ink)}
+.pic{border:2px dashed var(--blue)}
+.tapes{border-block-width:1.5px}
+#letter{background:repeating-linear-gradient(#fff 0 33px,var(--grid) 33px 35px)}
+body,body:before{background-size:40px 40px}
+</style>`);
+
+let CUR={}, curKey="";
+/* rel is saved as the label. Old links saved Bestie / Love / Family */
+function keyOf(rel){return Object.keys(PEOPLE).find(k=>PEOPLE[k].label===rel)||""}
+function setPic(img,name,done){
+ img.dataset.pic=name;
+ const file=PEOPLE[curKey]?.swap?.[name]||name;
+ const tries=["jpeg","jpg","png"].map(x=>`${file}.${x}`).concat(name+".jpeg");
+ let i=0;img.onload=done||null;img.onerror=()=>{if(++i<tries.length)img.src=tries[i];else if(done)done()};img.src=tries[0];
+}
+function applyPerson(rel){
+ curKey=keyOf(rel);
+ CUR=PEOPLE[curKey]||{base:["Love","Family"].includes(rel)?rel:"Bestie"};
+ document.documentElement.dataset.theme=CUR.male?"mint":"";
+ document.querySelectorAll("img[data-pic]").forEach(m=>setPic(m,m.dataset.pic));
+}
+</script>
+<script>
+/* New Year 2027, universal. Load after the page script, after people.js */
+(()=>{
+const $=id=>document.getElementById(id), q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
+const txt=(s,t)=>{const e=q(s);if(e)e.textContent=t};
+let rel="", lastDefault=$("in-message").value;
+
+document.head.insertAdjacentHTML("beforeend",`<style>
+body{background:#f6c9d6}
+.btn,.btn-ghost{box-shadow:none}
+#fw{position:fixed;inset:0;pointer-events:none;z-index:20}
+#cd{position:fixed;inset:0;z-index:19;display:grid;place-items:center;background:#7d1730;color:#fff;font:700 min(45vw,240px) 'Playfair Display',serif}
+#cd span{animation:slam .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes slam{from{scale:2.6;opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>`);
+
+/* fireworks */
+const cv=document.createElement("canvas");cv.id="fw";document.body.append(cv);
+const g=cv.getContext("2d");let dots=[],running=false;
+function burst(x,y){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ cv.width=innerWidth;cv.height=innerHeight;
+ const c=["#7d1730","#b83b5e","#e28aa3","#c9a227","#fff"][Math.random()*5|0];
+ for(let i=0;i<60;i++){const a=i/60*6.283,s=1+Math.random()*4;dots.push({x,y,c,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1})}
+ if(!running){running=true;draw()}
+}
+function draw(){
+ g.clearRect(0,0,cv.width,cv.height);
+ dots=dots.filter(d=>d.l>0);
+ for(const d of dots){d.x+=d.vx;d.y+=d.vy;d.vy+=.04;d.vx*=.98;d.l-=.013;g.globalAlpha=Math.max(d.l,0);g.fillStyle=d.c;g.beginPath();g.arc(d.x,d.y,2.6,0,7);g.fill()}
+ if(dots.length)requestAnimationFrame(draw);else running=false;
+}
+const show=n=>{for(let i=0;i<n;i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.4)),i*260)};
+
+/* pictures: names from people.js, resolved per relation */
+function put(img,url,name){
+ if(url){img.onerror=null;delete img.dataset.pic;img.src=url}else setPic(img,name);
+}
+const statics=qa(".board-photo.side img");
+function staticPics(){put($("letter-photo"),"","p2");if(statics[0])put(statics[0],"","p4");if(statics[1])put(statics[1],"","p5")}
+window.populateBoard=photos=>[0,1,2].forEach(i=>put($("board-photo-"+i),photos[i],"p"+(i+1)));
+
+/* words */
+const CAPS={Love:["My favourite person","My happiness","You + me","For my love","Us in 2027"],
+ Bestie:["Certified menace","My person","No context","The duo","Us in 2027"],
+ Family:["Home","My safe place","Our people","Always","Us in 2027"]};
+const LINE=()=>CUR.end||"In 2027: same us, better days.";
+function words(){
+ const done=CUR.done||[], caps=CAPS[CUR.base]||CAPS.Love;
+ qa(".agree-item:not(.agree-final-row)>div:last-child").forEach((e,i)=>e.textContent=done[i]||"Survived 2026");
+ txt(".agree-final-row b",(CUR.agree||"I agree to one more year with {n}").replace("{n}",state.sender||"me"));
+ qa(".board-caption").forEach((e,i)=>e.textContent=caps[i]);
+ qa(".board-note").forEach((n,i)=>{
+  n.querySelector("h4").textContent=i?"Also noted":"Leaving in 2026";
+  n.querySelector("ul").replaceChildren(...((i?CUR.after:CUR.bags)||[]).map(t=>Object.assign(document.createElement("li"),{textContent:t})));
+ });
+ txt(".board-quote",LINE());
+ txt("#step-gif .font-display",LINE());
+}
+function fill(){
+ $("cert-save")?.remove();
+ words();staticPics();
+ put($("env-photo"),state.photos[0],"photo");
+ populateBoard(state.photos);
+ txt("#env-title","Happy New Year 2027");
+ txt("#agree-recipient-name",state.recipient);
+}
+
+/* fixed labels */
+txt(".phone-time .dd","31 December");
+txt("#step-intake .font-display","Make their New Year");
+txt("#step-payment p","Unlock the link to send it to them.");
+txt("#step-linkout p","Download this HTML file and send it to them.");
+txt("#step-gif .font-script","welcome to 2027");
+txt("#step-gif p","a little something, just for you");
+qa("#step-gif .font-script")[1].textContent="happy new year ✨";
+txt("#step-agreement .font-display","2027 Renewal Agreement");
+txt("#step-gallery .font-script","2026, with you");
+txt("#step-gallery>div:nth-child(2)","pinned, before the year ends");
+q(".board-ribbon").innerHTML='new year, same us<span class="font-script" style="color:#fff">Happy 2027 ✨</span>';
+txt(".agree-terms span","Term: all of 2027");
+qa(".agree-terms span")[1].textContent="Refunds: lol no";
+txt("#envelope span","27");
+document.title="Happy New Year 2027 ✨";
+
+/* relation picker */
+const sel=document.createElement("select");sel.className="inp";sel.setAttribute("aria-label","They are my");
+sel.add(new Option("They are my…",""));
+let group;
+Object.entries(PEOPLE).forEach(([k,p])=>{
+ if(!group||group.label!==p.group){group=document.createElement("optgroup");group.label=p.group;sel.append(group)}
+ group.append(new Option(p.icon+" "+p.label,p.label));
+});
+$("in-recipient").before(sel);
+$("in-recipient").placeholder="Their name";
+const msg=$("in-message");
+msg.value=lastDefault="Before 2027 starts, I want you to know that 2026 was better with you in it.\n\nHere's to another year of us.";
+sel.onchange=()=>{rel=sel.value;applyPerson(rel);words();staticPics();
+ if(msg.value===lastDefault&&CUR.letter)msg.value=lastDefault=CUR.letter};
+staticPics();words();
+
+/* flow */
+const oPreview=window.startPreview,oGo=window.goTo,oView=window.renderViewer,oSave=window.saveOrderLocal;
+window.startPreview=()=>{
+ const err=$("intake-err");
+ if(!rel){err.textContent="Pick who it’s for.";err.style.display="block";return}
+ err.textContent="Add both names and a message first.";
+ oPreview();
+ if(err.style.display==="none")fill();
+};
+window.goTo=id=>{oGo(id);const n={"step-gif":4,"step-gallery":2,"step-linkout":5}[id];if(n)show(n)};
+window.openNotification=()=>{
+ const o=document.createElement("div");o.id="cd";document.body.append(o);
+ let n=3;(function tick(){
+  if(!n){o.remove();goTo("step-envelope");show(5);return}
+  o.innerHTML=`<span>${n--}</span>`;setTimeout(tick,750)})();
+};
+
+/* coupons, checkout name */
+Object.keys(COUPONS).forEach(k=>delete COUPONS[k]);
+Object.assign(COUPONS,{NAHH:0,NAHH1:1,LOVE:79});
+const RZ=window.Razorpay;
+const brand=function(o){return new RZ({...o,name:"New Year 2027 Surprise",theme:{color:"#b83b5e"}})};
+if(RZ)window.Razorpay=brand;
+
+/* save to the newyear table */
+window.saveOrderLocal=o=>{o.rel=o.rel||rel;oSave(o)};
+let busy=false;
+window.finalizeSurprise=async order=>{
+ if(busy)return;busy=true;
+ order.id=order.id||crypto.randomUUID();saveOrderLocal(order);
+ $("pay-btn").disabled=true;$("pay-fail").style.display="none";$("pay-loading").style.display="flex";
+ const dup=e=>e&&!/duplicate|already exists/i.test(e.message);
+ try{
+  const urls=[];
+  for(let i=0;i<3;i++){
+   if(!order.photos[i]){urls.push("");continue}
+   setLoadingText(`Uploading photo ${i+1} of 3…`);
+   const path=`photos/ny-${order.id}/${i}.jpg`,box=sb.storage.from("photos");
+   await withRetry(async()=>{const{error}=await box.upload(path,dataUrlToBlob(order.photos[i]),{contentType:"image/jpeg"});if(dup(error))throw error});
+   urls.push(box.getPublicUrl(path).data.publicUrl);
+  }
+  setLoadingText("Saving your surprise…");
+  await withRetry(async()=>{const{error}=await sb.from("newyear").insert({id:order.id,sender:order.sender,receiver:order.recipient,rel:order.rel,message:order.message,photos:urls,payment_id:order.paymentId});if(dup(error))throw error});
+  rel=order.rel;applyPerson(rel);
+  Object.assign(state,{sender:order.sender,recipient:order.recipient,message:order.message,photos:urls});
+  $("notif-sender-name").textContent=order.sender;$("letter-name").textContent=order.recipient;$("letter-sender").textContent=order.sender;
+  fill();
+  $("out-link").value=`${location.origin}${location.pathname}?t=${order.id}&r=${keyOf(order.rel)}`;
+  clearOrderLocal();$("resume-banner").style.display="none";goTo("step-linkout");
+ }catch(e){console.error(e);$("pay-fail").style.display="block"}
+ finally{busy=false;$("pay-btn").disabled=false;$("pay-loading").style.display="none"}
+};
+async function readyCert(blob){
+ const name="certificate-2027.pdf", box=sb.storage.from("photos");
+ const path=`photos/cert-${crypto.randomUUID()}.pdf`;
+ let url;
+ try{
+  const {error}=await box.upload(path,blob,{contentType:"application/pdf"});
+  if(error)throw error;
+  url=box.getPublicUrl(path,{download:name}).data.publicUrl;
+ }catch(e){
+  console.warn("Upload failed, saving locally",e);
+  url=URL.createObjectURL(blob);
+ }
+ const a=document.createElement("a");
+ a.href=url;a.download=name;
+ document.body.append(a);a.click();a.remove();
+}
+/* certificate: your original design, words and photo swapped per person */
+const oCert=window.downloadCertificate,oWrap=window.wrapCanvasText;
+window.wrapCanvasText=(ctx,t,...r)=>{
+ const d=CUR.done||[];
+ if(t.startsWith("Certificate of"))t="Certificate of Renewal for 2027";
+ else if(t.startsWith("has been unanimously"))t="has been unanimously renewed for 2027. No vacancy, no replacement, no competition.";
+ else if(t.startsWith("Mandatory"))t=d.slice(0,2).join(". ")+".";
+ else if(t.startsWith("Full veto"))t=d.slice(2,4).join(". ")+".";
+ else if(t.startsWith("Effective"))t=LINE();
+ return oWrap(ctx,t,...r);
+};
+const PDF=window.jspdf&&window.jspdf.jsPDF;
+window.downloadCertificate=async()=>{
+ if(!PDF)return oCert();
+ const m=new Image();await new Promise(r=>setPic(m,"p6",r));
+ const lib=window.jspdf;
+ window.jspdf={jsPDF:function(o){
+  const doc=new PDF(o),save=doc.save.bind(doc);
+  doc.save=()=>{
+   if(m.naturalWidth){const k=200/Math.max(m.naturalWidth,m.naturalHeight),w=m.naturalWidth*k,h=m.naturalHeight*k;doc.addImage(m,"JPEG",500-w/2,900-h/2,w,h)}
+      readyCert(doc.output("blob"));
+  };
+  return doc;
+ }};
+ try{await oCert()}finally{window.jspdf=lib}
+};
+
+/* shared link: ?t=<id> */
+window.renderViewer=(receiver,sender,message,photos)=>{const p=PEOPLE[new URLSearchParams(location.search).get("r")]||(curKey?null:PEOPLE.gf); /* old ?id= links never saved who it was for */if(p){rel=p.label;applyPerson(rel)}oView(receiver,sender,message,photos);fill()};
+const id=new URLSearchParams(location.search).get("t");
+if(id){
+ oGo("step-bootload");$("resume-banner").style.display="none";
+ sb.rpc("get_newyear",{p_id:id}).then(({data,error})=>{
+  const d=Array.isArray(data)?data[0]:data;
+  if(error||!d)throw error||new Error("not found");
+  rel=d.rel;applyPerson(rel);renderViewer(d.receiver,d.sender,d.message,d.photos);
+ }).catch(()=>{$("bootload-spinner").style.display="none";$("bootload-text").textContent="This link didn’t load. Check your internet and try again.";$("bootload-retry").style.display="inline-block"});
+}
+})();
+</script>
+<script>
+/* polish.js: load LAST, after people.js and newyear.js */
+(()=>{
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+
+document.head.insertAdjacentHTML("beforeend",`
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---- picker ---- */
+.who{position:relative}
+.who-btn{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid #b83b5e;border-radius:16px;background:linear-gradient(135deg,#fff,#ffe6ee);cursor:pointer;text-align:left;font-family:'Inter',sans-serif;color:#3a0f1a;box-shadow:0 8px 20px -10px #b83b5e99}
+.who-btn.empty{animation:whoGlow 1.8s ease-in-out infinite}
+@keyframes whoGlow{50%{box-shadow:0 0 0 6px #b83b5e26}}
+.who-ico{width:42px;height:42px;border-radius:50%;background:#b83b5e;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.who-main{flex:1;font-size:15px;font-weight:600}
+.who-main small{display:block;font-size:11.5px;font-weight:400;color:#8a4a5c;margin-top:2px}
+.who-arrow{width:9px;height:9px;border:solid #b83b5e;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+.who.open .who-arrow{transform:rotate(225deg)}
+.who-panel{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:15;background:#fffaf5;border:1.5px solid #ecc3cf;border-radius:18px;padding:6px 12px 12px;box-shadow:0 24px 44px -14px #5a0a1e73}
+.who.open .who-panel{display:block}
+.who-group{font:700 19px 'Caveat',cursive;color:#b83b5e;margin:8px 2px 5px}
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.who-opt{display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid #f3d3da;border-radius:12px;background:#fff;cursor:pointer;font:500 13px 'Inter',sans-serif;color:#3a0f1a;text-align:left}
+.who-opt span:first-child{font-size:20px}
+.who-opt:hover,.who-opt[aria-pressed="true"]{border-color:#b83b5e;background:#ffe6ee}
+
+/* ---- envelope ---- */
+#env-photo{opacity:.5!important}
+#env-photo+div{background:linear-gradient(160deg,#fff6f055,#fff6f011)!important}
+#env-flap{border-top-color:#fbdfe6a6!important}
+
+/* ---- letter ---- */
+#frame.on-letter .corner-deco,#frame.on-intake .corner-deco{display:none}
+#step-letter{background:#f9dfe6;padding:22px 14px 18px}
+#step-letter>div{flex-direction:column!important}
+#step-letter>div>div:first-child{width:auto!important;align-self:center;background:#fff;padding:9px 9px 30px;transform:rotate(-2.5deg);box-shadow:0 14px 26px -12px #5a0a1e66;z-index:2;overflow:visible!important}
+#step-letter>div>div:first-child:before{content:"";position:absolute;width:74px;height:22px;top:-11px;left:50%;transform:translateX(-50%) rotate(3deg);background:#e28aa399}
+#letter-photo{display:block;width:auto!important;height:auto!important;max-width:220px;max-height:230px;object-fit:contain!important}
+#step-letter>div>div:last-child{width:100%!important;margin-top:-14px;padding:40px 24px 20px!important;background:#fffdf7;border-radius:6px;box-shadow:0 18px 32px -18px #5a0a1e73}
+#step-letter>div>div:last-child>.font-display:first-of-type,#step-letter>div>div:last-child .font-display{font-family:'Caveat',cursive!important;font-style:normal!important}
+#letter-name,#step-letter .font-display:has(#letter-name){font-size:34px!important;font-weight:700}
+#step-letter .font-display:has(#letter-sender){font-size:28px!important;transform:rotate(-3deg);transition:opacity .8s}
+#step-letter.writing .font-display:has(#letter-sender){opacity:0}
+#letter-body{font-family:'Caveat',cursive!important;font-size:23px!important;font-weight:500;line-height:32px!important;color:#31244d!important;border-left:0!important;padding:0!important;overflow:visible!important;min-height:192px;cursor:pointer;position:relative;background:repeating-linear-gradient(transparent 0 31px,#efd3dc 31px 32px)!important}
+#letter-cursor{display:none!important}
+.ink{opacity:0;filter:blur(2px);transition:opacity .22s,filter .3s}
+.ink.on{opacity:1;filter:none}
+#pen{position:absolute;width:26px;height:26px;pointer-events:none;transition:left .07s linear,top .12s;display:none}
+@media(max-width:380px){#letter-body{font-size:21px!important}}
+.who-btn{padding:14px 18px;border:1px solid #d99aad;border-radius:12px;background:#fffdfb;box-shadow:none}
+.who-btn.empty{animation:whoGlow 2.2s ease-in-out infinite}
+.who-main{font:italic 600 18px 'Playfair Display',serif}
+.who-main small{font:400 11.5px 'Inter',sans-serif}
+.who-panel{border:1px solid #ecc3cf;border-radius:12px;padding:8px 16px 16px;box-shadow:0 18px 36px -18px #5a0a1e66}
+.who-group{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;margin:10px 0 7px}
+.who-group:after{content:"";flex:1;height:1px;background:#f3d3da}
+.who-opt{display:block;text-align:center;padding:11px 8px;border:1px solid #f0cdd6;border-radius:8px;background:transparent;box-shadow:none;font:600 14px 'Playfair Display',serif}
+.who-opt:hover{background:#fdeef0;border-color:#d99aad}
+.who-opt[aria-pressed="true"]{background:#7d1730;border-color:#7d1730;color:#fff}
+
+/* ---- paper tape labels ---- */
+.tag{position:absolute;padding:3px 14px 5px;font:600 17px/1.1 'Caveat',cursive;color:#5a2a3a;background:#ead7b7d9;white-space:nowrap;pointer-events:none;
+ clip-path:polygon(0 8%,5% 0,95% 6%,100% 0,97% 50%,100% 94%,94% 100%,6% 93%,0 100%,3% 50%)}
+.tag-top{top:42px;right:8px;transform:rotate(5deg)}
+.tag-sign{align-self:flex-start;position:relative;margin:4px 0 -28px;background:#d5ded0;transform:rotate(-3deg)}
+#step-letter>div>div:first-child{padding-bottom:38px}
+#step-letter>div>div:first-child:after{content:attr(data-cap);position:absolute;left:0;right:0;bottom:8px;text-align:center;font:600 20px 'Caveat',cursive;color:#7d1730}
+#letter-name{overflow-wrap:anywhere}
+</style>`);
+
+/* ---------- custom dropdown (drives your hidden <select>) ---------- */
+const sel=document.querySelector('select[aria-label="They are my"]');
+if(sel){
+ sel.style.display="none";
+ const who=el("div","who"),btn=el("button","who-btn empty"),panel=el("div","who-panel");
+ btn.type="button";btn.setAttribute("aria-expanded","false");
+ const main=el("span","who-main","Who is this for?"),sub=el("small","","Tap to choose. The whole surprise changes.");
+ main.append(sub);btn.append(main,el("span","who-arrow"));
+ const toggle=open=>{who.classList.toggle("open",open);btn.setAttribute("aria-expanded",open)};
+ let group,grid;
+ Object.values(PEOPLE).forEach(p=>{
+  if(group!==p.group){group=p.group;grid=el("div","who-grid");panel.append(el("div","who-group",group),grid)}
+  const o=el("button","who-opt");o.type="button";o.setAttribute("aria-pressed","false");
+  o.textContent=p.label;
+  o.onclick=()=>{
+   sel.value=p.label;sel.onchange();
+   panel.querySelectorAll(".who-opt").forEach(x=>x.setAttribute("aria-pressed",x===o));
+   main.firstChild.textContent=p.label;sub.textContent="Tap to change";
+   btn.classList.remove("empty");$("intake-err").style.display="none";toggle(false);btn.focus();
+  };
+  grid.append(o);
+ });
+ btn.onclick=()=>toggle(!who.classList.contains("open"));
+ document.addEventListener("click",e=>{if(!who.contains(e.target))toggle(false)});
+ who.addEventListener("keydown",e=>{if(e.key==="Escape"){toggle(false);btn.focus()}});
+ who.append(btn,panel);sel.before(who);
+}
+
+/* ---------- no emojis on the page (the sender's own text is left alone) ---------- */
+const emoji=/[\u{1F000}-\u{1FAFF}\u2728\u2764\uFE0F]/gu;
+const walk=document.createTreeWalker($("frame"),NodeFilter.SHOW_TEXT);
+for(let n;(n=walk.nextNode());){
+ if(!n.parentElement.closest("textarea,script,#letter-body"))n.nodeValue=n.nodeValue.replace(emoji,"");
+}
+document.title=document.title.replace(emoji,"").trim();
+
+/* ---------- letter labels ---------- */
+const paper=document.querySelector("#step-letter>div>div:last-child");
+const topTag=paper.firstElementChild;
+topTag.removeAttribute("style");topTag.className="tag tag-top";topTag.textContent="read slowly";
+$("letter-sender").parentElement.after(el("span","tag tag-sign","saved for 2027"));
+const photoCard=document.querySelector("#step-letter>div>div:first-child");
+
+/* ---------- handwriting ---------- */
+let run=0;
+window.typewriterLetter=text=>{
+ const id=++run,body=$("letter-body"),out=$("letter-body-text"),page=$("step-letter");
+ let pen=$("pen");
+ if(!pen){
+  body.insertAdjacentHTML("beforeend",`<svg id="pen" viewBox="0 0 24 24"><path d="M2 22l3-8L17 2l5 5L10 19z" fill="#b83b5e"/><path d="M2 22l3-8 5 5z" fill="#c9a227"/></svg>`);
+  pen=$("pen");
+ }
+ out.textContent="";page.classList.add("writing");
+ const chars=[];
+ /* lay out every word first so lines never jump while writing */
+ (text||"").split(/(\s+)/).forEach(part=>{
+  if(!part.trim()){out.append(part);return}
+  const word=el("span");word.style.display="inline-block";word.style.maxWidth="100%";
+  const seg=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter().segment(part)].map(s=>s.segment):Array.from(part);
+  seg.forEach(c=>{const s=el("span","ink",c);word.append(s);chars.push(s)});
+  out.append(word);
+ });
+ const finish=()=>{chars.forEach(c=>c.classList.add("on"));pen.style.display="none";page.classList.remove("writing")};
+ body.onclick=()=>{run++;finish()};
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return finish();
+ let i=0;
+ (function write(){
+  if(id!==run)return;
+  const c=chars[i++];
+  if(!c)return finish();
+  c.classList.add("on");
+  const a=c.getBoundingClientRect(),b=body.getBoundingClientRect();
+  pen.style.display="block";pen.style.left=a.right-b.left-2+"px";pen.style.top=a.top-b.top-12+"px";
+  if(a.bottom>innerHeight-20)scrollBy({top:64,behavior:"smooth"});
+  const t=c.textContent;
+  setTimeout(write,/[.!?]/.test(t)?340:/[,;:]/.test(t)?180:28+Math.random()*30);
+ })();
+};
+
+/* ---------- music: song.mp3 for gf/bf, song1.mp3 for everyone else ---------- */
+const music=new Audio();music.loop=true;
+const openNotif=window.openNotification;
+window.openNotification=()=>{
+ const file=["gf","bf"].includes(curKey)?"song.mp3":"song1.mp3";
+ if(music.getAttribute("src")!==file)music.src=file;
+ music.currentTime=0;
+ music.play().catch(e=>console.warn("Music blocked or missing:",file,e));
+ openNotif();
+};
+
+/* ---------- welcome GIF: default for gf/bf, other one for friends and family ---------- */
+const gif=document.querySelector("#step-gif img"),loveGif=gif.src;
+const otherGif="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExejlpOHI0YzJ0MWt1enNpMDJ3emQwanhtcnA3MmhybmtmZnU1NXN6ZCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/TjSPQgowhhJdHgvnwA/giphy.gif";
+
+/* ---------- per-step fixes ---------- */
+const go=window.goTo;
+window.goTo=id=>{
+ if(id==="step-intake")music.pause();
+ if(id==="step-gif"){
+  const love=["gf","bf"].includes(curKey);
+  gif.src=love?loveGif:otherGif;
+  gif.alt=love?"a warm hug":"a happy greeting";
+ }
+ if(id==="step-envelope"){
+  setPic($("env-photo"),"p5");
+  $("env-title").textContent="Happy New Year 2027";
+ }
+ $("frame").classList.toggle("on-letter",id==="step-letter");
+ $("frame").classList.toggle("on-intake",id==="step-intake");
+ if(id==="step-letter")photoCard.dataset.cap={gf:"my favourite face",bf:"my favourite human",ffriend:"partner in gossip",mfriend:"certified menace",mother:"home",father:"my quiet hero",sister:"built-in best friend",brother:"resident troublemaker"}[curKey]||"us";
+ go(id);
+};
+if($("step-intake").style.display!=="none")$("frame").classList.add("on-intake");
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+/* ---------- QR for the paid link ---------- */
+(function(){
+  const sec=document.getElementById('step-linkout'), cv=document.getElementById('qr-canvas'), box=document.getElementById('qr-box');
+  let INK,DEEP,PINK;const PAPER='#fff';
+  const v=(n,d)=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||d;
+  function rr(c,x,y,w,h,r,fill){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fillStyle=fill;c.fill();}
+  function heart(c,x,y,s,fill){c.beginPath();c.moveTo(x,y+s*.42);c.bezierCurveTo(x-s*.75,y-s*.05,x-s*.4,y-s*.62,x,y-s*.2);c.bezierCurveTo(x+s*.4,y-s*.62,x+s*.75,y-s*.05,x,y+s*.42);c.fillStyle=fill;c.fill();}
+  async function draw(link){
+    try{await document.fonts.load('700 80px "Dancing Script"');}catch(e){}
+    INK=v('--blue','#7d1730');DEEP=v('--ink','#3a0f1a');PINK=v('--pink','#f6c9d6');
+    const q=qrcode(0,'H');q.addData(link);q.make();
+    const c=cv.getContext('2d'), n=q.getModuleCount();
+    rr(c,0,0,900,1100,60,DEEP);
+    for(let y=45;y<1100;y+=105)for(let x=45+(y%2)*50;x<900;x+=110)heart(c,x,y,22,'rgba(255,255,255,.08)');
+    rr(c,60,180,780,780,56,PAPER);
+    c.textAlign='center';c.fillStyle=PINK;
+    c.font='700 82px "Dancing Script",cursive';c.fillText('a little surprise',450,125);
+    c.font='600 44px "Dancing Script",cursive';c.fillText('scan to open it',450,1040);
+    const m=Math.floor(660/n), o=(900-m*n)/2, top=180+(780-m*n)/2;
+    const eye=(r,k)=>(r<7&&(k<7||k>=n-7))||(r>=n-7&&k<7);
+    const mid=n/2, hole=n*.11;
+    for(let r=0;r<n;r++)for(let k=0;k<n;k++){
+      if(!q.isDark(r,k)||eye(r,k)||(Math.abs(r+.5-mid)<hole&&Math.abs(k+.5-mid)<hole))continue;
+      c.beginPath();c.arc(o+k*m+m/2,top+r*m+m/2,m*.46,0,7);c.fillStyle=DEEP;c.fill();
+    }
+    [[0,0],[0,n-7],[n-7,0]].forEach(([r,k])=>{
+      const x=o+k*m,y=top+r*m;
+      rr(c,x,y,7*m,7*m,2*m,INK);rr(c,x+m,y+m,5*m,5*m,1.3*m,PAPER);rr(c,x+2*m,y+2*m,3*m,3*m,.9*m,INK);
+    });
+    heart(c,450,top+mid*m,hole*m*2,INK);
+    box.style.display='block';
+    if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}))document.getElementById('qr-share').style.display='';
+  }
+  const blob=()=>new Promise(r=>cv.toBlob(r,'image/png'));
+  window.saveQR=async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(await blob());a.download='surprise-qr.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+  window.shareQR=async()=>{try{await navigator.share({files:[new File([await blob()],'surprise-qr.png',{type:'image/png'})]});}catch(e){}};
+  /* redraw whenever the link screen opens (covers both payment flows) */
+  new MutationObserver(()=>{
+    const link=document.getElementById('out-link').value;
+    if(sec.style.display!=='none'&&link&&window.qrcode)draw(link);else box.style.display='none';
+  }).observe(sec,{attributes:true,attributeFilter:['style']});
+})();
+</script>
+
+<style id="premium-2027-upgrade">
+:root{--wine:#741b3b;--rose:#c64b72;--blush:#ffe6ee;--gold:#d8b56d;--ink:#351426;--paper:#fffaf7}
+html{scroll-behavior:smooth}
+body{position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 12% 8%,#fff1f5 0,transparent 30%),radial-gradient(ellipse at 90% 20%,#f3b7cb 0,transparent 32%),linear-gradient(145deg,#f8dce5,#edb6c8 52%,#f9e5df)!important;padding:30px 14px 70px}
+body:before,body:after{content:"✦  ·  ✧  ·  ✦";position:fixed;z-index:-1;color:#fff9;font-size:clamp(22px,5vw,46px);letter-spacing:18px;pointer-events:none;animation:floatGlow 8s ease-in-out infinite alternate}
+body:before{top:9%;left:-8px;transform:rotate(-18deg)}body:after{right:-8px;bottom:10%;transform:rotate(18deg);animation-delay:-4s}
+@keyframes floatGlow{to{translate:0 -22px;opacity:.45}}
+.frame{max-width:500px;padding:11px;border:1px solid #f9d9e4;background:linear-gradient(135deg,#68162f,#9a3154 48%,#5e1736)!important;border-radius:27px;box-shadow:0 28px 80px #651a3b55,0 0 0 7px #ffffff55,0 0 0 8px #b85b7955}
+.frame-pattern{opacity:.8;background-image:radial-gradient(circle at 10% 15%,#ffffff22 0 2px,transparent 3px),radial-gradient(circle at 80% 25%,#f6dba855 0 2px,transparent 3px),radial-gradient(circle at 35% 75%,#ffffff22 0 2px,transparent 3px),radial-gradient(circle at 90% 85%,#f6dba855 0 2px,transparent 3px)}
+.card{border:1px solid #f1dce1;border-radius:20px;background:linear-gradient(160deg,#fffdfb,#fff7f5 70%,#fff0f3);box-shadow:inset 0 1px #fff;min-height:620px}
+#step-intake{padding:40px 27px 30px!important}
+#step-intake .font-display{font-size:clamp(27px,7vw,34px)!important;line-height:1.12;letter-spacing:-.7px;text-shadow:0 2px 0 #fff}
+#step-intake>p{font-size:13px!important;line-height:1.7;max-width:300px;margin:8px auto 25px!important}
+#step-intake .font-display:after{content:"✦  2027 EDITION  ✦";display:block;margin-top:12px;font:600 9px 'Inter',sans-serif;letter-spacing:3px;color:#c18a50}
+.inp{padding:13px 14px;border:1.5px solid #efd0d9;border-radius:13px;background:#fff!important;color:#351426;box-shadow:0 3px 12px #7d17300b;transition:border-color .2s,box-shadow .2s,transform .2s}
+.inp:focus{border-color:#c64b72!important;box-shadow:0 0 0 4px #c64b721b;transform:translateY(-1px)}
+textarea.inp{line-height:1.65;min-height:150px}
+.btn,.btn-ghost{min-height:42px;border-radius:30px;font-size:10px;letter-spacing:1.7px;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s}
+.btn{border:0;background:linear-gradient(115deg,#8c2348,#c64b72 55%,#a82f59);box-shadow:0 9px 18px #a82f5933,inset 0 1px #ffffff44;color:#fff}
+.btn:hover{transform:translateY(-2px);box-shadow:0 13px 23px #a82f5944}
+.btn:active{transform:translateY(0)}
+.btn-ghost{border:1.5px solid #c77a91;background:#fff9;color:#8d3150}
+.btn-ghost:hover{background:#fff0f4;transform:translateY(-1px)}
+.photo-slot{border:1.5px dashed #dca7b7;border-radius:15px;background:linear-gradient(145deg,#fff,#fff1f5);box-shadow:inset 0 0 0 4px #fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+.photo-slot:hover{transform:translateY(-3px);border-color:#b83b5e;box-shadow:0 8px 18px #7d17301c}
+.photo-slot img{transition:transform .35s}.photo-slot:hover img{transform:scale(1.04)}
+#step-payment,#step-linkout,#step-envelope,#step-gif,#step-agreement{background:linear-gradient(160deg,#fffdfb,#fff1f5)}
+#step-payment .font-display,#step-linkout .font-display,#step-envelope .font-display{letter-spacing:-.4px}
+#step-payment>div:nth-of-type(2){border:1px solid #f0d3dc!important;background:linear-gradient(135deg,#fff0f4,#fffaf6)!important;box-shadow:0 12px 24px #7d173012}
+#pay-price{background:linear-gradient(90deg,#8c2348,#d16a89);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.phone-bg{background:radial-gradient(ellipse at 50% 0,#ffeef4,transparent 58%),linear-gradient(160deg,#e9a9bf,#c87594 70%,#a84b70)!important;min-height:620px;padding-top:55px}
+.phone-time .hh{font-size:clamp(52px,13vw,68px)!important;text-shadow:0 5px 18px #7d173044}
+.notif{max-width:340px;border:1px solid #ffffffaa;border-radius:18px;padding:13px 14px;background:#fffdf8ed;backdrop-filter:blur(12px);box-shadow:0 12px 25px #72213a25;transition:transform .2s}
+.notif:hover{transform:translateX(3px)}.notif-target{border:1.5px solid #c64b72;background:#fff2f5;box-shadow:0 0 0 4px #fff5,0 12px 25px #72213a33}
+.notif-target .notif-sender{color:#8c2348}.phone-hint{font-size:17px!important;letter-spacing:.5px}
+#step-envelope{background:radial-gradient(circle at 50% 40%,#fff,#fff0f4 70%);min-height:620px}
+#envelope{filter:drop-shadow(0 20px 22px #7d173033);transition:transform .3s}#envelope:hover{transform:translateY(-5px) rotate(-1deg)}
+#env-title{max-width:300px;line-height:1.25}
+#step-gif{background:radial-gradient(ellipse at 50% 35%,#fff,#fff0f4 72%)}
+#step-gif>div.font-script:first-of-type{font-size:36px!important;text-shadow:0 3px 0 #f8dce5}
+#step-gif img{border:5px solid #fff;box-shadow:0 18px 40px #7d173033}
+#step-agreement{padding:34px 22px 26px!important}
+#step-agreement>.font-display{font-size:23px!important;line-height:1.25}
+.agree-card{border:1px solid #efd0d9;background:#fffefa;box-shadow:0 16px 34px #7d173015;border-radius:18px;padding:18px}
+.agree-item{font-size:12.5px;padding:12px 0;line-height:1.55}
+.agree-check{border-radius:8px}
+#step-gallery{background:linear-gradient(160deg,#fffdfb,#fff2f5);padding-top:34px!important}
+#step-gallery>.font-script:first-child{font-size:29px!important;color:#812447!important}
+.board-masonry{column-gap:17px;padding:10px 5px}
+.board-photo{border-radius:7px;padding:9px 9px 25px;box-shadow:0 15px 27px #7d173026;border:1px solid #f5e4e6}
+.board-photo img{border-radius:3px}
+.board-caption{font-size:15px;color:#8c2348}
+.board-note{border-radius:13px;border:1px solid #f0d7dd;background:linear-gradient(145deg,#fffaf5,#fff0f3);font-size:11px;padding:15px 13px}
+.board-note h4{font-size:19px}
+.board-quote{border:1px solid #f2d2dc;background:linear-gradient(135deg,#fff0f4,#fff9f5);font-size:14px;padding:19px 20px;box-shadow:0 8px 20px #7d17300d}
+.board-ribbon{border:1px solid #e8bdc9;background:linear-gradient(110deg,#7d1730,#b83b5e,#8b294c);box-shadow:0 12px 22px #7d173026;border-radius:13px;padding:15px}
+#step-linkout{min-height:620px}#out-link{min-width:0}
+#qr-canvas{border:7px solid #fff;box-shadow:0 16px 32px #7d173033!important}
+.spinner{width:32px;height:32px;border-width:3px}
+@media(min-width:700px){body{padding-top:42px}.frame{max-width:520px}.card{min-height:660px}}
+@media(max-width:390px){#step-intake{padding:34px 19px 25px!important}.frame{padding:8px}.card{border-radius:16px}.btn,.btn-ghost{letter-spacing:1.1px;padding-left:17px;padding-right:17px}}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}.btn,.photo-slot,.notif,#envelope{transition:none}}
+</style>
+
+
+<style>
+#music-toggle{
+  position:fixed;right:18px;bottom:18px;z-index:99999;
+  display:flex;align-items:center;gap:9px;
+  border:1px solid rgba(255,255,255,.75);border-radius:999px;
+  padding:12px 17px;background:linear-gradient(135deg,#7d1730,#c04a70);
+  color:#fff;font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.3px;
+  box-shadow:0 8px 25px rgba(93,20,48,.28);cursor:pointer;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+#music-toggle .music-icon{font-size:17px;line-height:1}
+#music-toggle:focus-visible{outline:3px solid #e8b9c7;outline-offset:3px}
+#music-toggle.playing .music-icon{animation:musicPulse 1s ease-in-out infinite}
+@keyframes musicPulse{50%{transform:scale(1.22);opacity:.7}}
+@media(max-width:480px){#music-toggle{right:12px;bottom:12px;padding:11px 14px;font-size:12px}}
+</style>
+<audio id="uploaded-background-audio" loop preload="none" style="display:none"></audio>
+<script>
+(() => {
+ const picker=document.getElementById('music-file-input');
+ const name=document.getElementById('music-file-name');
+ if(!picker||!name)return;
+ picker.addEventListener('change',()=>{const f=picker.files&&picker.files[0];if(f){name.textContent='Selected: '+f.name+' (will be packed into the HTML file)';name.style.color='#7d1730';}});
+})();
+</script>
+<button id="music-toggle" type="button" aria-pressed="false" aria-label="Play background music">
+  <span class="music-icon" aria-hidden="true">♫</span>
+  <span class="music-label">Tap to Play Music</span>
+</button>
+<script>
+(() => {
+  const button = document.getElementById('music-toggle');
+  if (!button) return;
+
+  let audioContext = null;
+  let master = null;
+  let timer = null;
+  let playing = false;
+  let step = 0;
+  const uploadedAudio = document.getElementById('uploaded-background-audio');
+
+  // Original, gentle New Year-style instrumental motif used when no file is selected.
+  const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46,
+                  523.25, 659.25, 783.99, 1046.50, 880.00, 783.99, 659.25, 587.33];
+
+  function playNote(freq, when, duration, volume, type) {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, when);
+    gain.gain.setValueAtTime(0.0001, when);
+    gain.gain.exponentialRampToValueAtTime(volume, when + 0.035);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+    osc.connect(gain);
+    gain.connect(master);
+    osc.start(when);
+    osc.stop(when + duration + 0.03);
+  }
+
+  function playPhrase() {
+    if (!playing || !audioContext) return;
+    const now = audioContext.currentTime;
+    const freq = melody[step % melody.length];
+    playNote(freq, now, 0.72, 0.11, 'sine');
+    playNote(freq * 2, now + 0.02, 0.48, 0.025, 'triangle');
+    if (step % 4 === 0) {
+      const bass = [130.81, 146.83, 174.61, 196.00][Math.floor(step / 4) % 4];
+      playNote(bass, now, 1.25, 0.045, 'sine');
+    }
+    step++;
+  }
+
+  async function startMusic() {
+    if (uploadedAudio && uploadedAudio.src) {
+      await uploadedAudio.play();
+      playing = true;
+      button.classList.add('playing');
+      button.setAttribute('aria-pressed', 'true');
+      button.setAttribute('aria-label', 'Pause background music');
+      button.querySelector('.music-label').textContent = 'Pause Music';
+      return;
+    }
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) {
+      button.querySelector('.music-label').textContent = 'Audio unavailable';
+      return;
+    }
+    if (!audioContext) {
+      audioContext = new AudioCtx();
+      master = audioContext.createGain();
+      master.gain.value = 0.62;
+      master.connect(audioContext.destination);
+    }
+    await audioContext.resume();
+    playing = true;
+    playPhrase();
+    timer = window.setInterval(playPhrase, 520);
+    button.classList.add('playing');
+    button.setAttribute('aria-pressed', 'true');
+    button.setAttribute('aria-label', 'Pause background music');
+    button.querySelector('.music-label').textContent = 'Pause Music';
+  }
+
+  function stopMusic() {
+    playing = false;
+    if (uploadedAudio && uploadedAudio.src) uploadedAudio.pause();
+    if (timer) window.clearInterval(timer);
+    timer = null;
+    if (master && audioContext) {
+      const now = audioContext.currentTime;
+      master.gain.cancelScheduledValues(now);
+      master.gain.setTargetAtTime(0.0001, now, 0.06);
+      window.setTimeout(() => {
+        if (!playing && master && audioContext) {
+          master.gain.setTargetAtTime(0.62, audioContext.currentTime, 0.01);
+          audioContext.suspend();
+        }
+      }, 350);
+    }
+    button.classList.remove('playing');
+    button.setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-label', 'Play background music');
+    button.querySelector('.music-label').textContent = 'Tap to Play Music';
+  }
+
+  button.addEventListener('click', () => {
+    if (playing) stopMusic();
+    else startMusic().catch(() => {
+      button.querySelector('.music-label').textContent = 'Tap to Play';
+    });
+  });
+})();
+</script>
+
+
+<script>
+// Build a portable, self-contained HTML surprise. Uploaded photos and music are
+// embedded as data URLs, so the recipient does not need the creator's device.
+window.createFreeSurprise = async function(){
+  const recipient = document.getElementById('in-recipient').value.trim();
+  const sender = document.getElementById('in-sender').value.trim();
+  const message = document.getElementById('in-message').value.trim();
+  const err = document.getElementById('intake-err');
+  if(!recipient || !sender || !message){
+    err.textContent='Add both names and a message first.'; err.style.display='block'; return;
+  }
+  const photos = (state.photos || []).slice(0,3);
+  if(photos.length !== 3 || photos.some(p => !p)){
+    err.textContent='Please upload all 3 photos first.'; err.style.display='block'; return;
+  }
+  err.style.display='none';
+  const button = document.querySelector('#step-gallery button[onclick="createFreeSurprise()"]');
+  if(button){button.disabled=true;button.textContent='Preparing your file…';}
+  try{
+    const picker=document.getElementById('music-file-input');
+    let musicData='';
+    const file=picker && picker.files && picker.files[0];
+    if(file){
+      musicData=await new Promise((resolve,reject)=>{
+        const reader=new FileReader(); reader.onload=()=>resolve(reader.result); reader.onerror=()=>reject(new Error('Could not read music file')); reader.readAsDataURL(file);
+      });
+    }
+    const payload={recipient,sender,message,photos,rel:(typeof rel!=='undefined'?rel:'friend'),music:musicData,musicName:file?file.name:''};
+    let html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+    const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    const packageScript=`\n<script>(function(){try{var p=JSON.parse(decodeURIComponent(escape(atob('${encoded}'))));window.addEventListener('DOMContentLoaded',function(){try{if(p.rel&&typeof applyPerson==='function'){rel=p.rel;applyPerson(rel);}if(typeof window.renderViewer==='function')window.renderViewer(p.recipient,p.sender,p.message,p.photos);var a=document.getElementById('uploaded-background-audio');if(a&&p.music){a.src=p.music;a.loop=true;a.autoplay=true;a.load();var play=a.play();if(play&&play.catch)play.catch(function(){var b=document.getElementById('music-toggle');if(b)b.querySelector('.music-label').textContent='Tap to Play';});}var f=document.getElementById('step-intake');if(f)f.style.display='none';var pay=document.getElementById('step-payment');if(pay)pay.style.display='none';}catch(e){console.error(e);}});}catch(e){console.error(e);}})();` + '</scr'+'ipt>\n';
+    html=html.replace('</body>',packageScript+'</body>');
+    const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download='My_New_Year_Surprise_2027.html';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    document.getElementById('out-link').textContent='Your surprise file has been downloaded. Send this HTML file to the other device.';
+    document.getElementById('copy-msg').style.display='block';
+    goTo('step-linkout');
+  }catch(e){console.error(e);alert('Could not create the file. Please try again.');}
+  finally{if(button){button.disabled=false;button.textContent='Download Surprise HTML →';}}
+};
+</script>
+
+
+<script>
+(() => {
+ const audio=document.getElementById('uploaded-background-audio');
+ const button=document.getElementById('music-toggle');
+ if(!audio||!button)return;
+ audio.addEventListener('play',()=>{button.classList.add('playing');button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Pause background music');button.querySelector('.music-label').textContent='Pause Music';});
+ audio.addEventListener('pause',()=>{button.classList.remove('playing');button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','Play background music');button.querySelector('.music-label').textContent='Tap to Play Music';});
+ button.addEventListener('click',()=>{if(!audio.src)return; if(!audio.paused)audio.pause(); else audio.play().catch(()=>{});});
+})();
+</script>
+
+
+<!-- ================================================================
+ MANUAL SURPRISE SETTINGS — EDIT ONLY THIS BLOCK
+ Put these files in an "assets" folder beside this HTML file:
+   assets/photo1.jpg, assets/photo2.jpg, assets/photo3.jpg, assets/song.mp3
+ Keep the file names/paths in this block in sync with your actual files.
+ ================================================================ -->
+<script>
+/* EDIT ONLY THIS OBJECT. Keep the assets folder beside this HTML file. */
+const MANUAL_SURPRISE = {
+  recipient: "Garima Bacchu",
+  sender: "Vansh",
+  relationship: "Girlfriend",
+  message: `Before 2027 starts, I want you to know that 2026 was better with you in it.\n\nHere's to another year of us.`,
+  photos: [
+    "assets/CQ.jpg",
+    "assets/CR.jpg",
+    "assets/CS.jpg"
+  ],
+  music: "assets/ReelAudio-50372.mp3" // use "" to disable music
+};
+
+window.addEventListener("DOMContentLoaded", () => {
+  try {
+    const photos = MANUAL_SURPRISE.photos.slice(0, 3);
+    if (photos.length !== 3) throw new Error("MANUAL_SURPRISE.photos must contain exactly 3 paths.");
+
+    state.recipient = MANUAL_SURPRISE.recipient;
+    state.sender = MANUAL_SURPRISE.sender;
+    state.message = MANUAL_SURPRISE.message;
+    state.photos = photos;
+    state.photoFiles = photos.slice();
+
+    // Use the image files directly. No canvas conversion or file:// CORS processing.
+    renderViewer(MANUAL_SURPRISE.recipient, MANUAL_SURPRISE.sender,
+                 MANUAL_SURPRISE.message, photos);
+
+    photos.forEach((path, index) => {
+      const ids = ["env-photo", "board-photo-0", "board-photo-1", "board-photo-2"];
+      const targets = index === 0 ? ["env-photo", "board-photo-0"] : [`board-photo-${index}`];
+      targets.forEach(id => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        img.onerror = () => {
+          img.alt = `Missing image: ${path}`;
+          img.style.objectFit = "contain";
+          img.style.background = "#fff0f3";
+        };
+        img.src = path;
+      });
+    });
+
+    const audio = document.getElementById("uploaded-background-audio");
+    if (audio && MANUAL_SURPRISE.music) {
+      audio.src = MANUAL_SURPRISE.music;
+      audio.loop = true;
+      audio.autoplay = true;
+      audio.load();
+      audio.play().catch(() => {
+        const label = document.querySelector("#music-toggle .music-label");
+        if (label) label.textContent = "Tap to Play Music";
+      });
+    }
+  } catch (error) {
+    console.error("Manual surprise configuration error:", error);
+    const card = document.getElementById("card");
+    if (card) {
+      const warning = document.createElement("p");
+      warning.style.cssText = "padding:24px;color:#8a203d;text-align:center;font:13px Inter,sans-serif";
+      warning.textContent = "Manual settings need checking: " + error.message;
+      card.prepend(warning);
+    }
+  }
+});
+</script>
+
 </body>
 </html>
