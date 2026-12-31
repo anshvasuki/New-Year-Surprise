@@ -2433,6 +2433,21 @@ if (audio && MANUAL_SURPRISE.music) {
   }
 });
 </script>
+  <script>
+(() => {
+  const go = window.goTo;
+  window.goTo = id => {
+    go(id);
+    if (id === "step-envelope") {
+      const img = document.getElementById("env-photo");
+      img.onerror = null;
+      img.src = "assets/heart.jpeg";
+      img.style.setProperty("opacity", "1", "important");
+      img.style.setProperty("object-fit", "contain", "important");
+    }
+  };
+})();
+</script>
 
 </body>
 </html>
