@@ -2433,7 +2433,7 @@ if (audio && MANUAL_SURPRISE.music) {
   }
 });
 </script>
-  <script>
+ <script>
 (() => {
   const go = window.goTo;
   window.goTo = id => {
@@ -2442,12 +2442,10 @@ if (audio && MANUAL_SURPRISE.music) {
       const img = document.getElementById("env-photo");
       img.onerror = null;
       img.src = "assets/heart.jpeg";
-      img.style.setProperty("opacity", "1", "important");
-      img.style.setProperty("object-fit", "contain", "important");
+      img.style.cssText = "position:absolute;top:8px;left:8px;width:28px!important;height:28px!important;object-fit:contain;opacity:1!important;z-index:3";
     }
   };
 })();
 </script>
-
 </body>
 </html>
