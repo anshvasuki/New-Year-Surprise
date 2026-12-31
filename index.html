@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 💗</title>
+<style>
+:root{--pink:#e85d83;--deep:#71394e;--cream:#fff8f6;--rose:#ffe2e9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#ffe5ec,#fff9f7 55%,#f9e9e5);color:var(--deep);font-family:Georgia,serif;min-height:100vh}
+.wrap{width:min(920px,92%);margin:32px auto 60px}.hero,.letter,.gallery,.footer{background:#ffffffd9;border:1px solid #f5cbd5;border-radius:26px;box-shadow:0 12px 35px #9c50651a;padding:clamp(20px,4vw,38px);margin-bottom:20px}
+.hero{text-align:center;padding-top:48px;padding-bottom:48px}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:12px Arial;color:#c66a83}.hero h1{font-size:clamp(38px,8vw,70px);line-height:1.05;margin:18px 0;color:#c94d73}.hero p{font:16px/1.7 Arial;color:#8c6370}.heart{font-size:30px}
+h2{text-align:center;color:#c94d73;font-size:30px;margin:0 0 22px}.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.photo{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#ffe3e9,#fff4ed);border:1px solid #f4c7d2;display:grid;place-items:center}.photo img{width:100%;height:100%;object-fit:cover}.photo span{font:13px Arial;color:#b66b7f;text-align:center;padding:10px}
+.letter{font:17px/1.9 Georgia,serif;white-space:pre-line}.letter .to{text-align:center;font-size:24px;color:#c94d73;margin-bottom:15px}.letter p{margin:0 0 14px}.sign{text-align:right;color:#c94d73;font-style:italic}
+.music{text-align:center;margin:22px 0}.music button{border:0;border-radius:99px;background:#d9577d;color:white;padding:13px 22px;font-weight:700;cursor:pointer;box-shadow:0 6px 15px #d9577d40}.hint{font:12px Arial;color:#946b77;margin-top:9px}.footer{text-align:center;font:13px Arial;color:#a06d7c}.spark{color:#e85d83}
+@media(max-width:600px){.gallery-grid{gap:8px}.photo{border-radius:12px}.letter{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">A little surprise, made with love</div>
+<div class="heart">🎀 💗 ✨</div>
+<h1>Happy New Year<br><span id="recipient">Chavi</span>!</h1>
+<p>May this new year bring you endless reasons to smile.<br>Here's a little collection of our moments.</p>
+<div class="music"><button id="musicBtn" type="button">♫ Enable music</button><div class="hint" id="musicHint">Music may need one tap because browsers can block autoplay.</div></div>
+<audio id="bgMusic" loop preload="auto"></audio>
+</section>
+<section class="gallery">
+<h2>Our little memories 💕</h2>
+<div class="gallery-grid">
+<div class="photo"><img src="assets/photo1.jpg" alt="Memory 1" onerror="this.remove();this.parentElement.innerHTML='<span>Photo 1<br>add assets/photo1.jpg</span>'"></div>
+<div class="photo"><img src="assets/photo2.jpg" alt="Memory 2" onerror="this.remove();this.parentElement.innerHTML='<span>Photo 2<br>add assets/photo2.jpg</span>'"></div>
+<div class="photo"><img src="assets/photo3.jpg" alt="Memory 3" onerror="this.remove();this.parentElement.innerHTML='<span>Photo 3<br>add assets/photo3.jpg</span>'"></div>
+</div>
+</section>
+<section class="letter">
+<div class="to">Dear <span id="nameInLetter">Chavi</span>,</div>
+<p id="message">As this new year begins, I just want you to know how special you are. Thank you for all the smiles, little moments, and memories. I hope the year ahead is kind to you and full of happiness.</p>
+<p>Here's to more laughter, more beautiful memories, and many more reasons to celebrate. 💗</p>
+<div class="sign">With love,<br><span id="sender">Vasu</span> ✨</div>
+</section>
+<div class="footer">Made with 💗 · Happy New Year 2027</div>
+</main>
+<script>
+/* EDIT THESE SETTINGS. Keep the asset paths matching the files in your repository. */
+const SURPRISE = {
+  recipient: "Chavi",
+  sender: "Vasu",
+  message: "As this new year begins, I just want you to know how special you are. Thank you for all the smiles, little moments, and memories. I hope the year ahead is kind to you and full of happiness.",
+  music: "assets/song.mp3"
+};
+document.getElementById("recipient").textContent = SURPRISE.recipient;
+document.getElementById("nameInLetter").textContent = SURPRISE.recipient;
+document.getElementById("sender").textContent = SURPRISE.sender;
+document.getElementById("message").textContent = SURPRISE.message;
+const audio = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+const hint = document.getElementById("musicHint");
+audio.src = SURPRISE.music;
+async function playMusic(){
+  try { await audio.play(); btn.textContent = "♫ Music playing"; hint.textContent = "Enjoy the music 💗"; }
+  catch(e) { btn.textContent = "♫ Tap to play music"; hint.textContent = "Your browser blocked autoplay. Tap the button once to start."; }
+}
+window.addEventListener("load", playMusic);
+btn.addEventListener("click", playMusic);
+</script>
+</body>
+</html>
